@@ -17,14 +17,15 @@
   <meta property="og:title" content="致 王雪靖 · 21岁生日快乐" />
   <meta property="og:description" content="一份只写给你的生日礼物，点开才会真正开始" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/placard_real.jpg" />
+  <meta property="og:url" content="https://linxi521-mingyi.github.io/wangxuejing-happy-birthday/" />
+  <meta property="og:image" content="https://linxi521-mingyi.github.io/wangxuejing-happy-birthday/assets/images/placard_real.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261206k" />
+  <link rel="stylesheet" href="css/style.css?v=20261206m" />
   <link rel="preload" as="image" href="assets/images/placard_real.webp" type="image/webp" />
 </head>
 <body class="locked">
@@ -45,7 +46,7 @@
     <h1 class="gift-title">一份只写给你的生日礼物</h1>
     <p class="gift-sub">点开它，惊喜才会真正开始</p>
     <button class="gift-btn" id="giftBtn">拆开礼物 ✦</button>
-    <p class="gift-hint">建议戴上耳机 · 打开声音</p>
+    <p class="gift-hint">点开后将播放生日快乐歌 · 可点左上角 ♪ 开关</p>
   </div>
 
   <canvas id="particleCanvas"></canvas>
@@ -66,6 +67,7 @@
       <li><a href="#photos">照片墙</a></li>
       <li><a href="#bond">星光</a></li>
       <li><a href="#secret">惊喜</a></li>
+      <li><a href="#lanterns">心愿</a></li>
       <li><a href="#wishes">祝福</a></li>
       <li><a href="#cake">许愿</a></li>
     </ul>
@@ -76,7 +78,7 @@
     <a href="#photos"><i>照片</i></a>
     <a href="#bond"><i>星光</i></a>
     <a href="#secret"><i>惊喜</i></a>
-    <a href="#wishes"><i>祝福</i></a>
+    <a href="#lanterns"><i>心愿</i></a>
     <a href="#cake"><i>许愿</i></a>
   </nav>
 
@@ -455,6 +457,26 @@
       </div>
     </section>
 
+    <!-- ⑤.5 点亮心愿灯 -->
+    <section class="lantern-section" id="lanterns">
+      <div class="section-head light">
+        <span class="section-tag">WISH LIGHTS</span>
+        <h2 class="section-title">点 亮 21 盏 心 愿</h2>
+        <p class="section-desc">轻触每一盏灯，替雪靖点亮今天的祝福 ✦</p>
+      </div>
+      <div class="lantern-stage glass" id="lanternStage">
+        <div class="lantern-sky" aria-hidden="true"></div>
+        <div class="lantern-grid" id="lanternGrid"></div>
+        <p class="lantern-progress" id="lanternProgress">已点亮 <b>0</b> / 21</p>
+        <div class="lantern-toast" id="lanternToast" hidden></div>
+        <div class="lantern-done" id="lanternDone" hidden>
+          <p class="lantern-done-kicker">全部点亮</p>
+          <h3>21 岁的心愿，都替你轻轻点亮了</h3>
+          <p>往下还有满屏祝福，和一封只写给你的信 ✦</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ⑥ 弹幕祝福墙 -->
     <section class="danmaku-section" id="danmaku">
       <div class="section-head light">
@@ -549,6 +571,7 @@
           <h3>雪靖，21岁生日快乐！</h3>
           <p>愿新的一岁，所求皆如愿，所行化坦途。</p>
           <p>你喜欢的光会一直在，你自己也会一直发光。❤</p>
+          <p class="cake-sign">—— 林~夕 · 永远支持你</p>
           <button class="replay-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到开头，再看一次 ↑</button>
         </div>
       </div>
@@ -556,7 +579,9 @@
   </main>
 
   <footer class="footer">
-    <p>Made with ❤ for 王雪靖 · 2026.12.06</p>
+    <p class="footer-title">To. 王雪靖</p>
+    <p>Made with ❤ by 林~夕 · 2026.12.06</p>
+    <p class="footer-sub">愿你被世界温柔以待</p>
   </footer>
 
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
@@ -566,7 +591,7 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
-  <script src="js/placeholders.js?v=20261206k"></script>
-  <script src="js/main.js?v=20261206k"></script>
+  <script src="js/placeholders.js?v=20261206m"></script>
+  <script src="js/main.js?v=20261206m"></script>
 </body>
 </html>

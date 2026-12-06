@@ -354,7 +354,7 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
    6. 滚动入场动画
    ========================================================= */
 (function initReveal() {
-  const els = document.querySelectorAll(".section-head, .wall-grid, .bond-list, .danmaku-stage, .game-board, .wish-layout, .letter, .cake-stage, .secret-stage, .quotes");
+  const els = document.querySelectorAll(".section-head, .wall-grid, .bond-list, .danmaku-stage, .game-board, .wish-layout, .letter, .cake-stage, .secret-stage, .quotes, .lantern-stage");
   els.forEach(el => el.classList.add("reveal"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -537,10 +537,10 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
     { t: "雪靖：" }, { t: "\n" },
     { t: "见字如面。" }, { t: "\n" },
     { t: "今天是 " }, { t: "12 月 6 日", hl: true }, { t: "，你 " }, { t: "21 岁", hl: true }, { t: " 的生日。" }, { t: "\n" },
-    { t: "想了很久要送你什么，最后决定把一整片浪漫，都装进这个小小的网页里。" }, { t: "\n\n" },
+    { t: "想了很久要送你什么，最后决定把一整片浪漫，都装进这个小小的网页里——从林~夕到你。" }, { t: "\n\n" },
     { t: "知道你心里有一束光，我把它折进照片墙正中央——" }, { t: "\n" },
     { t: "牌子上写着：" }, { t: "「王雪靖，生日快乐」", hl: true }, { t: "。" }, { t: "\n" },
-    { t: "这一句，是今天最想亲手交给你的话。" }, { t: "\n\n" },
+    { t: "这一句，是我今天最想亲手交给你的话。" }, { t: "\n\n" },
     { t: "21 岁，是很美好的年纪。" }, { t: "\n" },
     { t: "愿你有追逐光的勇气，也永远被光温柔以待。" }, { t: "\n" },
     { t: "愿你天天开心，想吃的都能吃到，想见的人都能见到。" }, { t: "\n" },
@@ -825,7 +825,10 @@ window.startMusic = startMusic;
     "愿你眼里有光，心中有爱",
     "新一岁继续闪闪发光吧",
     "你值得一场又一场惊喜",
-    "所求皆如愿 · 所行化坦途"
+    "所求皆如愿 · 所行化坦途",
+    "心愿灯都替你点亮啦✦",
+    "21盏祝福，一盏也不少",
+    "点亮的光，都会护着你"
   ];
   const colors = ["s1", "s2", "s3", "s4"];
   function spawn() {
@@ -844,7 +847,111 @@ window.startMusic = startMusic;
 })();
 
 /* =========================================================
-   12. 手机底栏导航高亮 + 锚点滚动（适配微信顶/底栏）
+   12. 点亮心愿灯（满 21 完成）
+   ========================================================= */
+(function initLanterns() {
+  const grid = document.getElementById("lanternGrid");
+  const progress = document.getElementById("lanternProgress");
+  const toast = document.getElementById("lanternToast");
+  const done = document.getElementById("lanternDone");
+  if (!grid || !progress) return;
+
+  const GOAL = 21;
+  const COUNT = isMobile ? 12 : 16;
+  const wishes = [
+    "愿你被温柔以待",
+    "愿你天天开心",
+    "愿你所爱自由",
+    "愿你勇敢开篇",
+    "愿你闪闪发光",
+    "愿你被认真喜欢",
+    "愿你心安踏实",
+    "愿你事事顺意",
+    "愿你遇见美好",
+    "愿你笑口常开",
+    "愿你不被定义",
+    "愿你忠于热爱",
+    "愿你有人举牌",
+    "愿你被世界接住",
+    "愿你晚安好梦",
+    "愿你21岁精彩"
+  ];
+
+  let litCount = 0;
+  let finished = false;
+  let toastTimer = null;
+
+  function updateProgress() {
+    const b = progress.querySelector("b");
+    if (b) b.textContent = String(litCount);
+  }
+
+  function showToast(text) {
+    if (!toast) return;
+    toast.hidden = false;
+    toast.textContent = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 1200);
+  }
+
+  function spawnBubble(btn, text) {
+    const bubble = document.createElement("span");
+    bubble.className = "lantern-bubble";
+    bubble.textContent = text;
+    btn.appendChild(bubble);
+    setTimeout(() => bubble.remove(), 1200);
+  }
+
+  function resetLantern(btn) {
+    btn.classList.remove("lit", "rising");
+    btn.disabled = false;
+  }
+
+  function complete() {
+    if (finished) return;
+    finished = true;
+    if (done) done.hidden = false;
+    showToast("21 岁的心愿都点亮了");
+    if (typeof window.launchConfetti === "function") {
+      window.launchConfetti(isMobile ? 60 : 110);
+    }
+  }
+
+  function onLight(btn) {
+    if (finished || btn.disabled) return;
+    btn.disabled = true;
+    btn.classList.add("lit");
+    litCount += 1;
+    updateProgress();
+    const wish = wishes[Math.floor(Math.random() * wishes.length)];
+    spawnBubble(btn, wish);
+    showToast(wish);
+
+    if (litCount >= GOAL) {
+      complete();
+      return;
+    }
+
+    // 灯笼可循环复用：升起后复位再点
+    setTimeout(() => btn.classList.add("rising"), 280);
+    setTimeout(() => resetLantern(btn), 1300);
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lantern";
+    btn.setAttribute("aria-label", "点亮心愿灯");
+    btn.innerHTML = '<span class="lantern-cap"></span><span class="lantern-glow"></span><span class="lantern-body"></span>';
+    btn.style.animationDelay = (i * 0.04) + "s";
+    btn.addEventListener("click", () => onLight(btn));
+    grid.appendChild(btn);
+  }
+  updateProgress();
+})();
+
+/* =========================================================
+   13. 手机底栏导航高亮 + 锚点滚动（适配微信顶/底栏）
    ========================================================= */
 (function initMobileNav() {
   const nav = document.getElementById("mobileNav");
