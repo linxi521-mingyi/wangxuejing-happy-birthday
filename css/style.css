@@ -47,7 +47,7 @@ body.locked .burst-layer {
 
 @media (prefers-reduced-motion: reduce) {
   .float-heart, .petal, .burst, .gift-aura, .fairy-lights span,
-  .envelope-heart, .final-heart, .letter-sign, .avatar-ring {
+  .envelope-heart, .final-heart, .letter-sign {
     animation: none !important;
   }
   .reveal { opacity: 1; transform: none; transition: none; }
