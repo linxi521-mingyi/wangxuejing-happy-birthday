@@ -495,7 +495,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 })();
 
 /* =========================================================
-   8. 打字机情书
+   8. 打字机祝福
    ========================================================= */
 (function initLetter() {
   const body = document.getElementById("letterBody");
@@ -561,7 +561,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     return out;
   }
 
-  // 滚动到情书区域时开始打字
+  // 滚动到祝福区域时开始打字
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
       if (en.isIntersecting && !started) {
