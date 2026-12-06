@@ -480,10 +480,11 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   width: 56px; height: 16px; background: rgba(255,216,155,.75);
 }
 
-/* 中心举牌叠加 */
+/* 中心举牌叠加：靠下，避开脸部 */
 .placard-board {
-  position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%) rotate(-4deg);
-  width: 82%; max-width: 360px; padding: 14px 16px 12px;
+  position: absolute; left: 50%; top: auto; bottom: 10%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 78%; max-width: 340px; padding: 12px 14px 10px;
   background: linear-gradient(160deg, #ffffff, #fff0f6);
   border-radius: 12px; z-index: 3;
   box-shadow: 0 14px 32px rgba(214,51,108,.45), 0 4px 12px rgba(0,0,0,.25);
@@ -516,7 +517,10 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   margin-top: 6px; font-size: 11px; letter-spacing: 2px; color: #b23a63;
   font-family: "ZCOOL XiaoWei", serif; opacity: .85;
 }
-@keyframes boardPop { from { opacity:0; transform: translate(-50%,-50%) rotate(-14deg) scale(.5);} to {opacity:1; transform: translate(-50%,-50%) rotate(-4deg) scale(1);} }
+@keyframes boardPop {
+  from { opacity:0; transform: translateX(-50%) rotate(-14deg) scale(.5); }
+  to { opacity:1; transform: translateX(-50%) rotate(-4deg) scale(1); }
+}
 @keyframes popIn { from { opacity:0; transform: scale(0) rotate(-20deg);} to {opacity:1; transform: scale(1);} }
 .placard-glow {
   position: absolute; inset: 0; pointer-events: none; border-radius: 4px;
@@ -1184,7 +1188,15 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
     order: -1;
   }
   .img-shell img { height: 260px; object-position: center 10%; }
-  .featured-shell img { min-height: 360px; max-height: 480px; }
+  .featured-shell img {
+    min-height: 360px; max-height: 480px;
+    object-position: center 6%;
+  }
+  .placard-board {
+    bottom: 7%;
+    width: 86%;
+    padding: 10px 12px 8px;
+  }
   .title-line { font-size: 56px; letter-spacing: 12px; }
   .title-sub { font-size: 26px; letter-spacing: 10px; }
   .section-title { font-size: 34px; letter-spacing: 4px; }
@@ -1240,8 +1252,18 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   .wall-item { padding: 8px 8px 22px; }
   .wall-item.featured { grid-column: 1 / -1; }
   .img-shell img { height: 200px; object-position: center 8%; }
-  .featured-shell img { min-height: 300px; max-height: 420px; }
-  .board-text span { font-size: clamp(16px, 5vw, 26px); }
+  .featured-shell img {
+    min-height: 300px; max-height: 420px;
+    object-position: center 4%;
+  }
+  .placard-board {
+    bottom: 6%;
+    width: 90%;
+    max-width: none;
+    padding: 9px 10px 7px;
+  }
+  .board-text span { font-size: clamp(15px, 4.6vw, 22px); }
+  .board-sub { font-size: 10px; letter-spacing: 1px; }
   .title-line { font-size: clamp(36px, 11vw, 44px); letter-spacing: 6px; }
   .title-sub { font-size: clamp(20px, 5.5vw, 26px); letter-spacing: 6px; }
   .hero-sub { font-size: 13px; letter-spacing: 5px; }
