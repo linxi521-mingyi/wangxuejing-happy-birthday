@@ -322,7 +322,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
    6. 滚动入场动画
    ========================================================= */
 (function initReveal() {
-  const els = document.querySelectorAll(".section-head, .wall-grid, .bond-list, .danmaku-stage, .game-board, .letter, .cake-stage, .secret-stage, .quotes");
+  const els = document.querySelectorAll(".section-head, .wall-grid, .bond-list, .danmaku-stage, .game-board, .wish-layout, .letter, .cake-stage, .secret-stage, .quotes");
   els.forEach(el => el.classList.add("reveal"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -517,7 +517,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     { t: "你值得世间所有的美好，值得被捧在手心里，值得一场又一场的惊喜。" }, { t: "\n\n" },
     { t: "雪靖，生日快乐。" }, { t: "\n" },
     { t: "往后余生，愿你 " }, { t: "所求皆如愿，所行化坦途", hl: true }, { t: "。" }, { t: "\n" },
-    { t: "而我，会一直在你身边，像今天这样，为你举牌，为你欢呼。" }, { t: "❤", hl: true }
+    { t: "而我，会一直在你身边，像今天这样，为你举牌，支持你、陪伴你。" }, { t: "❤", hl: true }
   ];
 
   let started = false;

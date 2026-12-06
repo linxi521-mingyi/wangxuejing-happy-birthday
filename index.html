@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261206d" />
+  <link rel="stylesheet" href="css/style.css?v=20261206e" />
   <link rel="preload" as="image" href="assets/images/placard_real.webp" type="image/webp" />
 </head>
 <body class="locked">
@@ -53,7 +53,7 @@
       <li><a href="#photos">照片墙</a></li>
       <li><a href="#bond">星光</a></li>
       <li><a href="#secret">惊喜</a></li>
-      <li><a href="#wishes">情书</a></li>
+      <li><a href="#wishes">祝福</a></li>
       <li><a href="#cake">许愿</a></li>
     </ul>
   </nav>
@@ -254,6 +254,12 @@
 
       <div class="bond-list">
         <article class="bond-card glass">
+          <div class="bond-photo">
+            <picture>
+              <source srcset="assets/images/accent_01.webp" type="image/webp" />
+              <img src="assets/images/accent_01.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <div class="bond-him">
             <span class="bond-label">他的一刻</span>
             <h3>练习生起步</h3>
@@ -268,6 +274,12 @@
         </article>
 
         <article class="bond-card glass">
+          <div class="bond-photo">
+            <picture>
+              <source srcset="assets/images/accent_02.webp" type="image/webp" />
+              <img src="assets/images/accent_02.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <div class="bond-him">
             <span class="bond-label">他的一刻</span>
             <h3>站上更大的光</h3>
@@ -282,6 +294,12 @@
         </article>
 
         <article class="bond-card glass">
+          <div class="bond-photo">
+            <picture>
+              <source srcset="assets/images/accent_03.webp" type="image/webp" />
+              <img src="assets/images/accent_03.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <div class="bond-him">
             <span class="bond-label">他的一刻</span>
             <h3>《For You》写成歌</h3>
@@ -296,6 +314,12 @@
         </article>
 
         <article class="bond-card glass">
+          <div class="bond-photo">
+            <picture>
+              <source srcset="assets/images/accent_04.webp" type="image/webp" />
+              <img src="assets/images/accent_04.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <div class="bond-him">
             <span class="bond-label">他的一刻</span>
             <h3>走自己的正轨</h3>
@@ -310,6 +334,12 @@
         </article>
 
         <article class="bond-card glass highlight">
+          <div class="bond-photo">
+            <picture>
+              <source srcset="assets/images/accent_05.webp" type="image/webp" />
+              <img src="assets/images/accent_05.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <div class="bond-him">
             <span class="bond-label">他的一刻</span>
             <h3>舞台永不落幕</h3>
@@ -346,8 +376,14 @@
             <p>你</p>
           </div>
           <div class="hand him" id="handHim">
+            <div class="rival-avatar">
+              <picture>
+                <source srcset="assets/images/accent_03.webp" type="image/webp" />
+                <img src="assets/images/accent_03.jpg" alt="小熊" width="360" height="360" loading="lazy" decoding="async" />
+              </picture>
+            </div>
             <span class="hand-emoji">✊</span>
-            <p>对手</p>
+            <p>小熊</p>
           </div>
         </div>
 
@@ -379,11 +415,20 @@
           <span class="treasure-label">点击开启</span>
         </button>
         <div class="secret-reveal glass" id="secretReveal" hidden>
-          <p class="secret-eyebrow">只想告诉你</p>
-          <h3>雪靖，你被认真地偏爱着</h3>
-          <p>不是随便写写的祝福，是我希望你在 21 岁这一天，真的觉得自己被看见、被记得、被珍惜。</p>
-          <p>愿你以后每一次想要勇气的时候，都能想起：有人在为你举牌。</p>
-          <p class="secret-sign">—— 林~夕 · 永远站在你这边</p>
+          <div class="secret-polaroid">
+            <picture>
+              <source srcset="assets/images/accent_04.webp" type="image/webp" />
+              <img src="assets/images/accent_04.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+            <span>偷偷留给你的一帧</span>
+          </div>
+          <div class="secret-copy">
+            <p class="secret-eyebrow">只想告诉你</p>
+            <h3>雪靖，你被认真地支持着</h3>
+            <p>不是随便写写的祝福，是我希望你在 21 岁这一天，真的觉得自己被看见、被记得、被珍惜。</p>
+            <p>愿你以后每一次想要勇气的时候，都能想起：有人在为你举牌。</p>
+            <p class="secret-sign">—— 林~夕 · 永远站在你这边</p>
+          </div>
         </div>
       </div>
     </section>
@@ -395,29 +440,53 @@
         <h2 class="section-title">满 屏 都 是 对 你 的 祝 福</h2>
         <p class="section-desc">让爱意，像弹幕一样把你包围 ✦</p>
       </div>
-      <div class="danmaku-stage" id="danmakuStage"></div>
+      <div class="danmaku-stage" id="danmakuStage">
+        <div class="danmaku-collage" aria-hidden="true">
+          <picture class="dc dc-1">
+            <source srcset="assets/images/accent_06.webp" type="image/webp" />
+            <img src="assets/images/accent_06.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+          </picture>
+          <picture class="dc dc-2">
+            <source srcset="assets/images/accent_01.webp" type="image/webp" />
+            <img src="assets/images/accent_01.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+          </picture>
+          <picture class="dc dc-3">
+            <source srcset="assets/images/accent_05.webp" type="image/webp" />
+            <img src="assets/images/accent_05.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+      </div>
     </section>
 
-    <!-- ⑦ 情书 -->
+    <!-- ⑦ 祝福 -->
     <section class="wishes" id="wishes">
       <div class="section-head light">
-        <span class="section-tag">LETTER</span>
-        <h2 class="section-title">写 给 你 的 情 书</h2>
+        <span class="section-tag">BLESSING</span>
+        <h2 class="section-title">写 给 你 的 祝 福</h2>
         <p class="section-desc">每一个字，都想轻轻念给你听 ✦</p>
       </div>
 
-      <div class="letter glass">
-        <div class="letter-wax" aria-hidden="true">❤</div>
-        <div class="letter-head">
-          <span class="letter-to">To 我最珍贵的朋友 雪靖：</span>
-          <span class="letter-date">2026 · 12 · 06</span>
-        </div>
-        <div class="letter-body" id="letterBody"></div>
-        <div class="letter-cursor" id="letterCursor">|</div>
-        <div class="letter-foot">
-          <span>—— 永远爱你的朋友</span>
-          <span class="letter-name">林~夕</span>
-          <span class="letter-sign">❤</span>
+      <div class="wish-layout">
+        <figure class="wish-polaroid">
+          <picture>
+            <source srcset="assets/images/accent_07.webp" type="image/webp" />
+            <img src="assets/images/accent_07.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>把喜欢，折进祝福里</figcaption>
+        </figure>
+        <div class="letter glass">
+          <div class="letter-wax" aria-hidden="true">❤</div>
+          <div class="letter-head">
+            <span class="letter-to">To 我最珍贵的朋友 雪靖：</span>
+            <span class="letter-date">2026 · 12 · 06</span>
+          </div>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-cursor" id="letterCursor">|</div>
+          <div class="letter-foot">
+            <span>—— 永远支持你的朋友</span>
+            <span class="letter-name">林~夕</span>
+            <span class="letter-sign">❤</span>
+          </div>
         </div>
       </div>
     </section>
@@ -431,18 +500,26 @@
       </div>
 
       <div class="cake-stage">
-        <div class="cake">
-          <div class="candle-row">
-            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
-            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
-            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+        <div class="cake-with-photo">
+          <figure class="cake-photo">
+            <picture>
+              <source srcset="assets/images/accent_08.webp" type="image/webp" />
+              <img src="assets/images/accent_08.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+          <div class="cake">
+            <div class="candle-row">
+              <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+              <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+              <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+            </div>
+            <div class="cake-layer top"></div>
+            <div class="cake-layer cream"></div>
+            <div class="cake-layer middle"></div>
+            <div class="cake-layer cream"></div>
+            <div class="cake-layer bottom"></div>
+            <div class="cake-plate"></div>
           </div>
-          <div class="cake-layer top"></div>
-          <div class="cake-layer cream"></div>
-          <div class="cake-layer middle"></div>
-          <div class="cake-layer cream"></div>
-          <div class="cake-layer bottom"></div>
-          <div class="cake-plate"></div>
         </div>
         <p class="cake-tip" id="cakeTip">轻触火苗，吹灭蜡烛 ✨</p>
         <div class="cake-final" id="cakeFinal">
@@ -467,7 +544,7 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
-  <script src="js/placeholders.js?v=20261206d"></script>
-  <script src="js/main.js?v=20261206d"></script>
+  <script src="js/placeholders.js?v=20261206e"></script>
+  <script src="js/main.js?v=20261206e"></script>
 </body>
 </html>
