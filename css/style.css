@@ -30,13 +30,24 @@ body {
   line-height: 1.7;
 }
 body.locked { overflow: hidden; height: 100vh; }
+body.locked .nav,
+body.locked .music-btn,
+body.locked .fairy-lights,
+body.locked #mainContent,
+body.locked .footer,
+body.locked .hearts-layer,
+body.locked .petals-layer {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .float-heart, .petal, .burst, .gift-aura, .fairy-lights span,
+  .envelope-heart, .final-heart, .letter-sign, .avatar-ring {
+    animation: none !important;
   }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .img-shell img { filter: none; opacity: 1; transform: none; }
 }
 
 /* ===================== 背景层 ===================== */
@@ -53,18 +64,23 @@ body.locked { overflow: hidden; height: 100vh; }
 
 /* ===================== 开场礼物门禁 ===================== */
 .gift-gate {
-  position: fixed; inset: 0; z-index: 200;
+  position: fixed; inset: 0; z-index: 300;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; gap: 14px; padding: 24px;
+  opacity: 1;
+  visibility: visible;
   background:
     radial-gradient(800px 500px at 50% 35%, rgba(255,126,179,.22), transparent 55%),
     radial-gradient(700px 500px at 50% 80%, rgba(138,107,255,.18), transparent 60%),
-    rgba(12, 6, 22, .96);
-  transition: opacity .8s ease, visibility .8s ease;
+    #0c0616;
+  transition: opacity .55s ease, visibility .55s ease;
 }
 .gift-gate.done {
-  opacity: 0; visibility: hidden; pointer-events: none;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
+.gift-gate.gone { display: none !important; }
 .gift-aura {
   position: absolute; width: 280px; height: 280px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,216,155,.35), transparent 70%);
@@ -178,21 +194,28 @@ body.locked { overflow: hidden; height: 100vh; }
 /* ===================== 导航 ===================== */
 .nav {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-  z-index: 40; display: flex; align-items: center; gap: 28px;
-  padding: 10px 22px; border-radius: 999px;
+  z-index: 40; display: flex; align-items: center; gap: 18px;
+  padding: 10px 18px; border-radius: 999px;
   background: var(--glass); backdrop-filter: blur(14px);
   border: 1px solid var(--glass-border);
   transition: top .3s ease;
+  max-width: calc(100vw - 120px);
+  white-space: nowrap;
 }
 .nav-logo {
   font-family: "Ma Shan Zheng", cursive; font-size: 20px;
   background: linear-gradient(90deg, var(--rose), var(--lavender));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  flex-shrink: 0;
 }
-.nav-menu { display: flex; gap: 22px; list-style: none; }
+.nav-menu {
+  display: flex; gap: 14px; list-style: none;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-menu::-webkit-scrollbar { display: none; }
 .nav-menu a {
-  color: var(--ink-dim); text-decoration: none; font-size: 14px;
-  position: relative; transition: color .3s;
+  color: var(--ink-dim); text-decoration: none; font-size: 13px;
+  position: relative; transition: color .3s; white-space: nowrap;
 }
 .nav-menu a::after {
   content: ""; position: absolute; left: 0; bottom: -4px;
@@ -349,21 +372,14 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
 }
 .img-shell {
   position: relative; overflow: hidden; border-radius: 3px;
-  background: linear-gradient(120deg, #f7d6e6, #e8d9f8 40%, #f7d6e6 80%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  background: #f3d7e6;
 }
-.img-shell.loaded { animation: none; background: transparent; }
 .img-shell img {
   width: 100%; height: 300px; object-fit: cover; border-radius: 3px;
-  display: block; opacity: 0; transition: opacity .45s ease, filter .45s ease;
-  filter: blur(12px); transform: scale(1.03);
+  display: block; opacity: 1; transition: filter .35s ease;
 }
-.img-shell.loaded img { opacity: 1; filter: none; transform: none; }
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
+.img-shell.is-loading img { filter: blur(8px); }
+.img-shell.loaded img { filter: none; }
 .wall-item figcaption {
   margin-top: 14px; text-align: center; color: #8a4a6b;
   font-family: "Ma Shan Zheng", cursive; font-size: 18px; letter-spacing: 3px;
@@ -606,17 +622,21 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   padding: 40px 6vw 10px; text-align: center;
 }
 .quote-track {
-  position: relative; min-height: 64px; max-width: 720px; margin: 0 auto;
+  position: relative; min-height: 72px; max-width: 720px; margin: 0 auto;
 }
 .quote-item {
-  position: absolute; inset: 0; margin: auto; height: fit-content;
-  font-family: "Long Cang", cursive; font-size: clamp(22px, 4vw, 30px);
+  position: absolute; left: 0; right: 0; top: 50%;
+  transform: translateY(-40%);
+  margin: 0; padding: 0 12px;
+  font-family: "Long Cang", cursive; font-size: clamp(20px, 4vw, 28px);
   letter-spacing: 3px; color: var(--gold);
-  opacity: 0; transform: translateY(12px);
+  opacity: 0; pointer-events: none;
   transition: opacity .7s ease, transform .7s ease;
   text-shadow: 0 0 24px rgba(255,216,155,.25);
 }
-.quote-item.active { opacity: 1; transform: none; }
+.quote-item.active {
+  opacity: 1; transform: translateY(-50%); pointer-events: auto;
+}
 .quote-dots {
   display: flex; justify-content: center; gap: 8px; margin-top: 18px;
 }
@@ -738,9 +758,10 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   border-radius: 16px; overflow: hidden;
   box-shadow: 0 16px 40px rgba(255,126,179,.35);
 }
-.profile-avatar picture, .profile-avatar img,
-.placard-frame picture { display: block; width: 100%; height: 100%; }
+.profile-avatar picture { display: block; width: 100%; height: 100%; }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.placard-frame picture { display: block; width: 100%; height: auto; }
+.placard-frame img { width: 100%; height: auto; display: block; }
 .avatar-ring {
   position: absolute; inset: -6px; border-radius: 20px; pointer-events: none;
   background: linear-gradient(135deg, var(--rose), var(--lavender), var(--gold));

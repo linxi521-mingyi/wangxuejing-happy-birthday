@@ -20,9 +20,17 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
       shell.style.backgroundSize = "cover";
       shell.style.backgroundPosition = "center";
     }
-    const done = () => shell.classList.add("loaded");
+    const done = () => {
+      shell.classList.remove("is-loading");
+      shell.classList.add("loaded");
+      shell.style.backgroundImage = "";
+    };
     if (img.complete && img.naturalWidth) done();
-    else img.addEventListener("load", done, { once: true });
+    else {
+      shell.classList.add("is-loading");
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
   });
 })();
 
@@ -47,7 +55,10 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     }
   }
 
+  let opened = false;
   function openGift() {
+    if (opened) return;
+    opened = true;
     box && box.classList.add("opening");
     if (typeof window.launchConfetti === "function") {
       window.launchConfetti(160);
@@ -60,7 +71,8 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
       if (typeof window.triggerBigBurst === "function") {
         window.triggerBigBurst(window.innerWidth / 2, window.innerHeight * 0.42);
       }
-    }, 720);
+      setTimeout(() => gate.classList.add("gone"), 600);
+    }, 650);
   }
 
   btn.addEventListener("click", openGift);
