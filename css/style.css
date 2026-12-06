@@ -545,41 +545,44 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
 
 /* ===================== ⑤ 祝福语 ===================== */
 .wish-layout {
-  max-width: 920px; margin: 0 auto;
-  display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: start;
+  max-width: 760px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
 }
 .wish-polaroid {
-  margin: 18px 0 0; padding: 12px 12px 34px;
+  margin: 0; padding: 14px 14px 40px; width: min(240px, 72vw);
   background: linear-gradient(160deg, #fff, #ffe8f2);
-  border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.4);
-  transform: rotate(-3deg); text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 20px 48px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.35);
+  transform: none; text-align: center;
+  flex-shrink: 0;
 }
 .wish-polaroid img {
-  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%;
-  display: block; border-radius: 2px;
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 18%;
+  display: block; border-radius: 3px;
 }
 .wish-polaroid figcaption {
-  margin-top: 12px; color: #8a4a6b;
-  font-family: "Ma Shan Zheng", cursive; font-size: 16px; letter-spacing: 2px;
+  margin-top: 14px; color: #8a4a6b;
+  font-family: "Ma Shan Zheng", cursive; font-size: 17px; letter-spacing: 2px;
 }
 .letter {
-  max-width: none; margin: 0; padding: 46px 44px;
+  width: 100%; max-width: none; margin: 0; padding: 46px 44px;
   position: relative;
   background: linear-gradient(160deg, rgba(255,240,248,.1), rgba(255,255,255,.04));
 }
 .cake-with-photo {
-  display: flex; align-items: flex-end; justify-content: center; gap: 28px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 32px;
   margin: 10px auto 0; flex-wrap: wrap;
 }
 .cake-photo {
-  margin: 0 0 20px; padding: 10px 10px 28px; width: 140px;
+  margin: 0 0 20px; padding: 12px 12px 32px; width: 168px;
   background: linear-gradient(160deg, #fff, #ffe8f2);
-  border-radius: 6px; box-shadow: 0 16px 36px rgba(0,0,0,.35);
-  transform: rotate(5deg);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.35);
+  transform: none;
 }
 .cake-photo img {
-  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%;
-  display: block; border-radius: 2px;
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 22%;
+  display: block; border-radius: 3px;
 }
 .letter-wax {
   position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
@@ -746,22 +749,23 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
 .secret-reveal {
   padding: 28px 26px; text-align: left;
   animation: fadeUp .8s ease both;
-  display: flex; gap: 24px; align-items: center;
+  display: flex; gap: 28px; align-items: center;
 }
 .secret-reveal[hidden] { display: none; }
 .secret-polaroid {
-  flex: 0 0 150px; padding: 10px 10px 28px;
+  flex: 0 0 196px; padding: 12px 12px 34px;
   background: linear-gradient(160deg, #fff, #ffe8f2);
-  border-radius: 6px; box-shadow: 0 16px 36px rgba(0,0,0,.35);
-  transform: rotate(-4deg); text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.35);
+  transform: none; text-align: center;
 }
 .secret-polaroid img {
-  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%;
-  display: block; border-radius: 2px;
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 18%;
+  display: block; border-radius: 3px;
 }
 .secret-polaroid span {
-  display: block; margin-top: 10px; color: #8a4a6b;
-  font-family: "Ma Shan Zheng", cursive; font-size: 15px; letter-spacing: 2px;
+  display: block; margin-top: 12px; color: #8a4a6b;
+  font-family: "Ma Shan Zheng", cursive; font-size: 16px; letter-spacing: 2px;
 }
 .secret-copy { flex: 1; min-width: 0; }
 .secret-eyebrow {
@@ -880,16 +884,17 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
 }
 .danmaku-collage .dc {
-  position: absolute; width: 88px; height: 110px; padding: 6px 6px 22px;
-  background: rgba(255,255,255,.92); border-radius: 4px;
-  box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: .28;
+  position: absolute; width: 72px; height: 72px; padding: 0;
+  background: transparent; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.22), 0 12px 28px rgba(0,0,0,.25);
+  opacity: .22; overflow: hidden;
 }
 .danmaku-collage .dc img {
-  width: 100%; height: 78px; object-fit: cover; object-position: center 12%; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 16%; display: block;
 }
-.dc-1 { left: 6%; top: 18%; transform: rotate(-8deg); }
-.dc-2 { right: 10%; top: 12%; transform: rotate(6deg); }
-.dc-3 { left: 42%; bottom: 10%; transform: rotate(-3deg); opacity: .22; }
+.dc-1 { left: 8%; top: 22%; transform: none; }
+.dc-2 { right: 12%; top: 16%; transform: none; }
+.dc-3 { left: 46%; bottom: 14%; transform: none; opacity: .16; }
 .danmaku {
   position: absolute; white-space: nowrap; font-size: 18px; letter-spacing: 2px;
   padding: 8px 18px; border-radius: 999px; z-index: 2;
@@ -948,11 +953,11 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   .bond-arrow { transform: rotate(90deg); margin: 2px auto; text-align: center; }
   .bond-you { text-align: center; }
   .bond-photo { margin: 0 auto; }
-  .wish-layout { grid-template-columns: 1fr; justify-items: center; }
-  .wish-polaroid { max-width: 180px; }
+  .wish-polaroid { width: min(210px, 68vw); }
   .secret-reveal { flex-direction: column; text-align: center; }
+  .secret-polaroid { flex-basis: 180px; width: min(180px, 70vw); }
   .secret-sign { text-align: center !important; }
-  .danmaku-collage .dc { opacity: .18; }
+  .danmaku-collage .dc { opacity: .14; }
   .nav-menu { gap: 12px; }
   .nav-menu a { font-size: 12px; }
   .fairy-lights { display: none; }
@@ -975,8 +980,9 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   .bond-card { padding: 18px 16px; grid-template-columns: 56px 1fr; }
   .bond-photo { width: 56px; height: 56px; }
   .bond-card h3 { font-size: 20px; }
-  .secret-polaroid { flex-basis: 130px; }
-  .cake-photo { width: 110px; }
+  .secret-polaroid { flex-basis: 160px; width: min(160px, 72vw); }
+  .cake-photo { width: 140px; }
+  .wish-polaroid { width: min(190px, 70vw); }
   .danmaku-stage { height: 260px; }
   .lightbox { padding: 16px; }
   .gift-box { width: 140px; height: 132px; }
