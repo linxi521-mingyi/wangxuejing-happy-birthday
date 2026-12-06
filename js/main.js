@@ -64,6 +64,9 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
   function openGift() {
     if (opened) return;
     opened = true;
+    // 必须在同一次用户手势里解锁并开播，微信延迟 setTimeout 会静音
+    if (typeof window.primeMusic === "function") window.primeMusic();
+    if (typeof window.startMusic === "function") window.startMusic();
     box && box.classList.add("opening");
     if (typeof window.launchConfetti === "function") {
       window.launchConfetti(isMobile ? 70 : 160);
@@ -72,7 +75,6 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
       gate.classList.add("done");
       document.body.classList.remove("locked");
       lights && lights.classList.add("on");
-      if (typeof window.startMusic === "function") window.startMusic();
       if (typeof window.triggerBigBurst === "function") {
         window.triggerBigBurst(window.innerWidth / 2, window.innerHeight * 0.42);
       }
@@ -82,14 +84,15 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
 
   btn.addEventListener("click", openGift);
   box && box.addEventListener("click", openGift);
-  // 微信内首次触摸立刻解锁音频上下文
   const unlockAudio = () => {
     try {
       if (typeof window.primeMusic === "function") window.primeMusic();
     } catch (e) {}
   };
   btn.addEventListener("touchstart", unlockAudio, { passive: true });
+  box && box.addEventListener("touchstart", unlockAudio, { passive: true });
   document.addEventListener("WeixinJSBridgeReady", unlockAudio, false);
+  document.body.addEventListener("touchend", unlockAudio, { once: true, passive: true });
 })();
 
 /* =========================================================
@@ -295,17 +298,19 @@ if (isMobile) document.documentElement.classList.add("is-mobile");
   function open() {
     if (opened) return;
     opened = true;
+    primeMusic();
+    startMusic();
     envelope.classList.add("opened");
     openBtn.classList.add("hidden");
     setTimeout(() => {
       heroContent.classList.add("show");
-      startMusic();
       triggerBigBurst(window.innerWidth / 2, window.innerHeight / 2);
       if (typeof window.launchConfetti === "function") window.launchConfetti(140);
     }, 650);
   }
   envelope.addEventListener("click", open);
   openBtn.addEventListener("click", open);
+  openBtn.addEventListener("touchstart", () => primeMusic(), { passive: true });
 
   // 全局大爆炸
   window.triggerBigBurst = function (cx, cy) {
@@ -657,7 +662,9 @@ const musicBtn = document.getElementById("musicBtn");
 
 function getCtx() {
   if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error("AudioContext unavailable");
+    audioCtx = new AC();
   }
   return audioCtx;
 }
@@ -707,6 +714,13 @@ function scheduleMelody() {
 function primeMusic() {
   try {
     const ctx = getCtx();
+    // 微信/iOS：用极短静音 buffer 解锁音频管线
+    const buffer = ctx.createBuffer(1, 1, 22050);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    if (source.start) source.start(0);
+    else if (source.noteOn) source.noteOn(0);
     if (ctx.state === "suspended") ctx.resume();
   } catch (e) {}
 }
@@ -720,10 +734,22 @@ function startMusic() {
     if (tip) tip.textContent = "生日快乐歌 播放中";
   }
   try {
+    primeMusic();
     const ctx = getCtx();
-    if (ctx.state === "suspended") ctx.resume();
-    scheduleMelody();
-  } catch (e) { console.warn("音乐播放失败", e); }
+    const kick = () => {
+      if (!isPlaying) return;
+      if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+      scheduleMelody();
+    };
+    if (ctx.state === "suspended") {
+      ctx.resume().then(kick).catch(kick);
+    } else {
+      kick();
+    }
+  } catch (e) {
+    isPlaying = false;
+    console.warn("音乐播放失败", e);
+  }
 }
 function stopMusic() {
   isPlaying = false;
