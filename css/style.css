@@ -36,8 +36,12 @@ body.locked .fairy-lights,
 body.locked #mainContent,
 body.locked .footer,
 body.locked .hearts-layer,
-body.locked .petals-layer {
+body.locked .petals-layer,
+body.locked #particleCanvas,
+body.locked #confettiCanvas,
+body.locked .burst-layer {
   visibility: hidden !important;
+  opacity: 0 !important;
   pointer-events: none !important;
 }
 
