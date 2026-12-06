@@ -25,13 +25,18 @@
     href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261206m" />
+  <link rel="stylesheet" href="css/style.css?v=20261206o" />
   <link rel="preload" as="image" href="assets/images/placard_real.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/images/xuejing_avatar.jpg" />
 </head>
 <body class="locked">
   <!-- 开场礼物门禁 -->
   <div class="gift-gate" id="giftGate" aria-modal="true" role="dialog" aria-label="生日礼物">
     <div class="gift-aura" aria-hidden="true"></div>
+    <div class="who-avatar gift-avatar">
+      <img src="assets/images/xuejing_avatar.jpg" alt="雪靖" width="160" height="160" decoding="async" />
+    </div>
+    <p class="gift-kicker">To. 雪靖</p>
     <div class="gift-box" id="giftBox">
       <div class="gift-lid">
         <span class="gift-bow"></span>
@@ -42,7 +47,6 @@
         <span class="gift-heart">❤</span>
       </div>
     </div>
-    <p class="gift-kicker">To. 雪靖</p>
     <h1 class="gift-title">一份只写给你的生日礼物</h1>
     <p class="gift-sub">点开它，惊喜才会真正开始</p>
     <button class="gift-btn" id="giftBtn">拆开礼物 ✦</button>
@@ -567,6 +571,9 @@
         </div>
         <p class="cake-tip" id="cakeTip">轻触火苗，吹灭蜡烛 ✨</p>
         <div class="cake-final" id="cakeFinal">
+          <div class="who-avatar final-avatar">
+            <img src="assets/images/xuejing_avatar.jpg" alt="雪靖" width="160" height="160" loading="lazy" decoding="async" />
+          </div>
           <div class="final-heart" aria-hidden="true">❤</div>
           <h3>雪靖，21岁生日快乐！</h3>
           <p>愿新的一岁，所求皆如愿，所行化坦途。</p>
@@ -579,6 +586,9 @@
   </main>
 
   <footer class="footer">
+    <div class="who-avatar footer-avatar">
+      <img src="assets/images/xuejing_avatar.jpg" alt="雪靖" width="120" height="120" loading="lazy" decoding="async" />
+    </div>
     <p class="footer-title">To. 王雪靖</p>
     <p>Made with ❤ by 林~夕 · 2026.12.06</p>
     <p class="footer-sub">愿你被世界温柔以待</p>
@@ -591,7 +601,7 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
-  <script src="js/placeholders.js?v=20261206m"></script>
-  <script src="js/main.js?v=20261206m"></script>
+  <script src="js/placeholders.js?v=20261206o"></script>
+  <script src="js/main.js?v=20261206o"></script>
 </body>
 </html>
