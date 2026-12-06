@@ -2,9 +2,14 @@
    王雪靖 21岁生日快乐 · 交互脚本
    ========================================================= */
 
-/* ---------- 工具：随机数 ---------- */
+/* ---------- 工具：随机数 / 环境 ---------- */
 const rand = (a, b) => a + Math.random() * (b - a);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const UA = navigator.userAgent || "";
+const isWeChat = /MicroMessenger/i.test(UA);
+const isMobile = /Mobile|Android|iPhone|iPad|iPod/i.test(UA) || window.innerWidth <= 600;
+if (isWeChat) document.documentElement.classList.add("is-wechat");
+if (isMobile) document.documentElement.classList.add("is-mobile");
 
 /* =========================================================
    0. 图片渐进加载（模糊占位 → 清晰）
@@ -61,7 +66,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     opened = true;
     box && box.classList.add("opening");
     if (typeof window.launchConfetti === "function") {
-      window.launchConfetti(160);
+      window.launchConfetti(isMobile ? 70 : 160);
     }
     setTimeout(() => {
       gate.classList.add("done");
@@ -77,6 +82,14 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
   btn.addEventListener("click", openGift);
   box && box.addEventListener("click", openGift);
+  // 微信内首次触摸立刻解锁音频上下文
+  const unlockAudio = () => {
+    try {
+      if (typeof window.primeMusic === "function") window.primeMusic();
+    } catch (e) {}
+  };
+  btn.addEventListener("touchstart", unlockAudio, { passive: true });
+  document.addEventListener("WeixinJSBridgeReady", unlockAudio, false);
 })();
 
 /* =========================================================
@@ -143,8 +156,8 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     else { raf = null; ctx.clearRect(0, 0, W, H); }
   }
 
-  window.launchConfetti = (n = 120) => spawn(n, "rain");
-  window.launchFireworks = (n = 180) => spawn(n, "fireworks");
+  window.launchConfetti = (n = 120) => spawn(isMobile ? Math.min(n, 80) : n, "rain");
+  window.launchFireworks = (n = 180) => spawn(isMobile ? Math.min(n, 100) : n, "fireworks");
 })();
 
 /* =========================================================
@@ -152,8 +165,11 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
    ========================================================= */
 (function initParticles() {
   const canvas = document.getElementById("particleCanvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let W, H, stars = [];
+  let raf = null;
+  let visible = !document.hidden;
 
   function resize() {
     W = canvas.width = window.innerWidth;
@@ -162,12 +178,13 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   resize();
   window.addEventListener("resize", resize);
 
-  const STAR_COUNT = Math.min(140, Math.floor((W * H) / 12000));
+  const density = isMobile ? 22000 : 12000;
+  const STAR_COUNT = Math.min(isMobile ? 56 : 140, Math.floor((W * H) / density));
   for (let i = 0; i < STAR_COUNT; i++) {
     stars.push({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: rand(0.4, 1.8),
+      r: rand(0.4, isMobile ? 1.4 : 1.8),
       a: Math.random(),
       s: rand(0.004, 0.012),
       hue: Math.random() > 0.5 ? "rgba(255,180,210," : "rgba(190,170,255,"
@@ -175,6 +192,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   }
 
   function draw() {
+    if (!visible) { raf = null; return; }
     ctx.clearRect(0, 0, W, H);
     for (const s of stars) {
       s.a += s.s;
@@ -182,13 +200,19 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = s.hue + alpha + ")";
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = s.hue + "0.8)";
+      if (!isMobile) {
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = s.hue + "0.8)";
+      }
       ctx.fill();
     }
     ctx.shadowBlur = 0;
-    requestAnimationFrame(draw);
+    raf = requestAnimationFrame(draw);
   }
+  document.addEventListener("visibilitychange", () => {
+    visible = !document.hidden;
+    if (visible && !raf) draw();
+  });
   draw();
 })();
 
@@ -202,18 +226,20 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   const colors = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b", "#ff9ec2"];
 
   function spawnHeart() {
+    if (document.hidden) return;
     const el = document.createElement("div");
     el.className = "float-heart";
     el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
     el.style.left = rand(0, 100) + "vw";
     el.style.color = colors[Math.floor(Math.random() * colors.length)];
-    el.style.fontSize = rand(12, 28) + "px";
+    el.style.fontSize = rand(12, isMobile ? 22 : 28) + "px";
     el.style.animationDuration = rand(7, 14) + "s";
     el.style.opacity = rand(0.5, 0.95);
     heartLayer.appendChild(el);
     setTimeout(() => el.remove(), 15000);
   }
   function spawnPetal() {
+    if (document.hidden) return;
     const el = document.createElement("div");
     el.className = "petal";
     el.style.left = rand(0, 100) + "vw";
@@ -223,10 +249,10 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     setTimeout(() => el.remove(), 17000);
   }
   if (reducedMotion) return;
-  setInterval(spawnHeart, 900);
-  setInterval(spawnPetal, 1400);
-  for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 400);
-  for (let i = 0; i < 3; i++) setTimeout(spawnPetal, i * 600);
+  setInterval(spawnHeart, isMobile ? 1800 : 900);
+  setInterval(spawnPetal, isMobile ? 2600 : 1400);
+  for (let i = 0; i < (isMobile ? 2 : 5); i++) setTimeout(spawnHeart, i * 400);
+  for (let i = 0; i < (isMobile ? 1 : 3); i++) setTimeout(spawnPetal, i * 600);
 })();
 
 /* =========================================================
@@ -234,13 +260,12 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
    ========================================================= */
 (function initBurst() {
   const layer = document.getElementById("burstLayer");
+  if (!layer) return;
   const emojis = ["❤", "♥", "✦", "✨", "💖"];
   document.addEventListener("click", (e) => {
-    if (e.target.closest("button, a, .choice-btn, .candle")) {
-      // 按钮点击也来一点小爆炸
-    }
+    if (e.target.closest(".mobile-nav, .nav, .music-btn, .lb-close")) return;
     const cx = e.clientX, cy = e.clientY;
-    const n = 10;
+    const n = isMobile ? 5 : 10;
     for (let i = 0; i < n; i++) {
       const el = document.createElement("div");
       el.className = "burst";
@@ -248,7 +273,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
       el.style.left = cx + "px";
       el.style.top = cy + "px";
       const angle = (Math.PI * 2 * i) / n + rand(-0.3, 0.3);
-      const dist = rand(50, 110);
+      const dist = rand(40, isMobile ? 80 : 110);
       el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
       el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
       el.style.color = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b"][i % 4];
@@ -285,16 +310,18 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   // 全局大爆炸
   window.triggerBigBurst = function (cx, cy) {
     const layer = document.getElementById("burstLayer");
+    if (!layer) return;
     const emojis = ["❤", "♥", "✦", "✨", "💖", "🌟"];
-    for (let i = 0; i < 26; i++) {
+    const count = isMobile ? 12 : 26;
+    for (let i = 0; i < count; i++) {
       const el = document.createElement("div");
       el.className = "burst";
       el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.left = cx + "px";
       el.style.top = cy + "px";
-      el.style.fontSize = rand(18, 34) + "px";
+      el.style.fontSize = rand(18, isMobile ? 28 : 34) + "px";
       const angle = Math.random() * Math.PI * 2;
-      const dist = rand(80, 220);
+      const dist = rand(60, isMobile ? 140 : 220);
       el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
       el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
       el.style.color = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b", "#fff"][i % 5];
@@ -677,11 +704,21 @@ function scheduleMelody() {
   musicTimer = setTimeout(() => { if (isPlaying) scheduleMelody(); }, (total + 1.2) * 1000);
 }
 
+function primeMusic() {
+  try {
+    const ctx = getCtx();
+    if (ctx.state === "suspended") ctx.resume();
+  } catch (e) {}
+}
+
 function startMusic() {
   if (isPlaying) return;
   isPlaying = true;
-  musicBtn.classList.add("playing");
-  musicBtn.querySelector(".music-tip").textContent = "生日快乐歌 播放中";
+  if (musicBtn) {
+    musicBtn.classList.add("playing");
+    const tip = musicBtn.querySelector(".music-tip");
+    if (tip) tip.textContent = "生日快乐歌 播放中";
+  }
   try {
     const ctx = getCtx();
     if (ctx.state === "suspended") ctx.resume();
@@ -690,15 +727,20 @@ function startMusic() {
 }
 function stopMusic() {
   isPlaying = false;
-  musicBtn.classList.remove("playing");
-  musicBtn.querySelector(".music-tip").textContent = "生日快乐歌";
+  if (musicBtn) {
+    musicBtn.classList.remove("playing");
+    const tip = musicBtn.querySelector(".music-tip");
+    if (tip) tip.textContent = "生日快乐歌";
+  }
   if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
 }
 
-musicBtn.addEventListener("click", () => {
-  if (isPlaying) stopMusic(); else startMusic();
-});
-// 暴露给揭幕函数调用
+if (musicBtn) {
+  musicBtn.addEventListener("click", () => {
+    if (isPlaying) stopMusic(); else startMusic();
+  });
+}
+window.primeMusic = primeMusic;
 window.startMusic = startMusic;
 
 /* =========================================================
@@ -771,6 +813,48 @@ window.startMusic = startMusic;
     stage.appendChild(el);
     el.addEventListener("animationend", () => el.remove());
   }
-  for (let i = 0; i < 6; i++) setTimeout(spawn, i * 700);
-  setInterval(spawn, 1400);
+  for (let i = 0; i < (isMobile ? 3 : 6); i++) setTimeout(spawn, i * 700);
+  setInterval(spawn, isMobile ? 2200 : 1400);
+})();
+
+/* =========================================================
+   12. 手机底栏导航高亮 + 锚点滚动（适配微信顶/底栏）
+   ========================================================= */
+(function initMobileNav() {
+  const nav = document.getElementById("mobileNav");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll("a[href^='#']"));
+  const sections = links
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  function offsetY() {
+    return 12;
+  }
+
+  links.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href");
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offsetY();
+      window.scrollTo({ top, behavior: "smooth" });
+      links.forEach((l) => l.classList.remove("active"));
+      a.classList.add("active");
+    });
+  });
+
+  function syncActive() {
+    const probe = window.innerHeight * 0.28;
+    let current = sections[0];
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= probe) current = sec;
+    }
+    links.forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current.id);
+    });
+  }
+  syncActive();
+  window.addEventListener("scroll", syncActive, { passive: true });
 })();

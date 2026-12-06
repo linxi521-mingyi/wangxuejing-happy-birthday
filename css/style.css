@@ -1,5 +1,14 @@
 /* ===================== 全局基础 ===================== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button, a, .choice-btn, .candle, .wall-item, .gift-box, .envelope, .treasure {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 
 :root {
   --rose: #ff7eb3;
@@ -11,12 +20,15 @@
   --ink-dim: #d9c8ec;
   --glass: rgba(255, 255, 255, 0.08);
   --glass-border: rgba(255, 255, 255, 0.22);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --mobile-nav-h: 0px;
 }
 
-html { scroll-behavior: smooth; }
-
 body {
-  font-family: "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
+  font-family: "ZCOOL XiaoWei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: #140a24;
   background:
@@ -26,11 +38,14 @@ body {
     linear-gradient(160deg, #140a24 0%, #1f1140 45%, #2a1650 100%);
   background-attachment: fixed;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   line-height: 1.7;
+  padding-bottom: var(--mobile-nav-h);
 }
-body.locked { overflow: hidden; height: 100vh; }
+body.locked { overflow: hidden; height: 100vh; height: 100dvh; }
 body.locked .nav,
+body.locked .mobile-nav,
 body.locked .music-btn,
 body.locked .fairy-lights,
 body.locked #mainContent,
@@ -70,7 +85,8 @@ body.locked .burst-layer {
 .gift-gate {
   position: fixed; inset: 0; z-index: 300;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 14px; padding: 24px;
+  text-align: center; gap: 14px;
+  padding: calc(24px + var(--safe-top)) calc(24px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(24px + var(--safe-left));
   opacity: 1;
   visibility: visible;
   background:
@@ -78,6 +94,8 @@ body.locked .burst-layer {
     radial-gradient(700px 500px at 50% 80%, rgba(138,107,255,.18), transparent 60%),
     #0c0616;
   transition: opacity .55s ease, visibility .55s ease;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 .gift-gate.done {
   opacity: 0 !important;
@@ -181,13 +199,18 @@ body.locked .burst-layer {
 
 /* ===================== 音乐按钮 ===================== */
 .music-btn {
-  position: fixed; top: 18px; right: 18px; z-index: 50;
+  position: fixed;
+  top: calc(18px + var(--safe-top));
+  right: calc(18px + var(--safe-right));
+  z-index: 50;
   display: flex; align-items: center; gap: 6px;
   padding: 8px 14px; border: 1px solid var(--glass-border);
   background: var(--glass); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink); border-radius: 999px; cursor: pointer;
   font-family: inherit; font-size: 13px;
   transition: all .3s ease;
+  min-height: 40px;
 }
 .music-btn:hover { background: rgba(255,126,179,.22); transform: translateY(-2px); }
 .music-icon { font-size: 16px; animation: spin 4s linear infinite; display: inline-block; }
@@ -197,15 +220,41 @@ body.locked .burst-layer {
 
 /* ===================== 导航 ===================== */
 .nav {
-  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  position: fixed;
+  top: calc(18px + var(--safe-top));
+  left: 50%; transform: translateX(-50%);
   z-index: 40; display: flex; align-items: center; gap: 18px;
   padding: 10px 18px; border-radius: 999px;
   background: var(--glass); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--glass-border);
   transition: top .3s ease;
   max-width: calc(100vw - 120px);
   white-space: nowrap;
 }
+.mobile-nav {
+  display: none;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 55;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  padding: 6px 4px calc(6px + var(--safe-bottom));
+  background: rgba(16, 8, 28, .92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -10px 30px rgba(0,0,0,.28);
+}
+.mobile-nav a {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; text-decoration: none; color: var(--ink-dim);
+  font-size: 12px; letter-spacing: 1px; border-radius: 12px;
+  transition: color .2s, background .2s;
+}
+.mobile-nav a i { font-style: normal; }
+.mobile-nav a.active,
+.mobile-nav a:active { color: #fff; background: rgba(255,126,179,.18); }
 .nav-logo {
   font-family: "Ma Shan Zheng", cursive; font-size: 20px;
   background: linear-gradient(90deg, var(--rose), var(--lavender));
@@ -934,6 +983,7 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
 
 /* ===================== 响应式 ===================== */
 @media (max-width: 900px) {
+  body { background-attachment: scroll; }
   .wall-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
@@ -961,30 +1011,62 @@ section { position: relative; z-index: 3; padding: 110px 6vw; }
   .nav-menu { gap: 12px; }
   .nav-menu a { font-size: 12px; }
   .fairy-lights { display: none; }
+  .glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 @media (max-width: 600px) {
-  section { padding: 80px 5vw; }
-  .nav-menu { display: none; }
+  :root { --mobile-nav-h: calc(58px + var(--safe-bottom)); }
+  section { padding: 72px 5vw calc(36px + var(--mobile-nav-h) * 0.15); }
+  .nav { display: none; }
+  .mobile-nav { display: grid; }
+  /* 避开微信右上角菜单，音乐放到左上 */
+  .music-btn {
+    top: calc(12px + var(--safe-top));
+    left: calc(12px + var(--safe-left));
+    right: auto;
+    padding: 10px 12px;
+    min-width: 44px; min-height: 44px; justify-content: center;
+  }
+  .music-tip { display: none; }
   .wall-grid { grid-template-columns: 1fr 1fr; max-width: 420px; gap: 14px; }
   .wall-item { padding: 8px 8px 22px; }
   .wall-item.featured { grid-column: 1 / -1; }
   .img-shell img { height: 200px; object-position: center 8%; }
   .featured-shell img { min-height: 300px; max-height: 420px; }
   .board-text span { font-size: clamp(16px, 5vw, 26px); }
-  .title-line { font-size: 44px; letter-spacing: 8px; }
+  .title-line { font-size: clamp(36px, 11vw, 44px); letter-spacing: 6px; }
+  .title-sub { font-size: clamp(20px, 5.5vw, 26px); letter-spacing: 6px; }
   .hero-sub { font-size: 13px; letter-spacing: 5px; }
+  .hero-desc { font-size: 14px; letter-spacing: 2px; padding: 0 8px; }
+  .hero { min-height: 100dvh; padding-top: calc(70px + var(--safe-top)); }
+  .open-btn, .gift-btn {
+    min-height: 48px; padding: 14px 28px; font-size: 15px;
+  }
   .game-arena { gap: 8px; }
   .hand-emoji { font-size: 64px; }
-  .letter { padding: 30px 24px; }
-  .letter-body { font-size: 16px; }
+  .letter { padding: 28px 18px; }
+  .letter-head { flex-direction: column; gap: 8px; align-items: flex-start; }
+  .letter-body { font-size: 15px; line-height: 1.9; }
+  .letter-body .hl { font-size: 18px; }
   .bond-card { padding: 18px 16px; grid-template-columns: 56px 1fr; }
   .bond-photo { width: 56px; height: 56px; }
   .bond-card h3 { font-size: 20px; }
   .secret-polaroid { flex-basis: 160px; width: min(160px, 72vw); }
   .cake-photo { width: 140px; }
   .wish-polaroid { width: min(190px, 70vw); }
-  .danmaku-stage { height: 260px; }
-  .lightbox { padding: 16px; }
+  .danmaku-stage { height: 240px; }
+  .danmaku { font-size: 14px; padding: 6px 12px; letter-spacing: 1px; }
+  .lightbox { padding: 12px; }
+  .lb-close {
+    top: calc(12px + var(--safe-top));
+    right: calc(12px + var(--safe-right));
+  }
   .gift-box { width: 140px; height: 132px; }
+  .gift-title { font-size: clamp(24px, 7vw, 34px); padding: 0 8px; }
   .quotes { padding-top: 20px; }
+  .footer { padding-bottom: calc(28px + var(--mobile-nav-h)); }
+  .choice-btn { min-height: 64px; }
+  .score-item b { font-size: 32px; }
 }
