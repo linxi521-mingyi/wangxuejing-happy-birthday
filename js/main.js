@@ -1,0 +1,576 @@
+/* =========================================================
+   王雪靖 21岁生日快乐 · 交互脚本
+   ========================================================= */
+
+/* ---------- 工具：随机数 ---------- */
+const rand = (a, b) => a + Math.random() * (b - a);
+
+/* =========================================================
+   1. 星空粒子背景
+   ========================================================= */
+(function initParticles() {
+  const canvas = document.getElementById("particleCanvas");
+  const ctx = canvas.getContext("2d");
+  let W, H, stars = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const STAR_COUNT = Math.min(140, Math.floor((W * H) / 12000));
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: rand(0.4, 1.8),
+      a: Math.random(),
+      s: rand(0.004, 0.012),
+      hue: Math.random() > 0.5 ? "rgba(255,180,210," : "rgba(190,170,255,"
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      s.a += s.s;
+      const alpha = 0.35 + Math.abs(Math.sin(s.a)) * 0.65;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.hue + alpha + ")";
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = s.hue + "0.8)";
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* =========================================================
+   2. 漂浮爱心 & 花瓣
+   ========================================================= */
+(function initFloaters() {
+  const heartLayer = document.getElementById("heartsLayer");
+  const petalLayer = document.getElementById("petalsLayer");
+  const hearts = ["❤", "♥", "✦", "♡"];
+  const colors = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b", "#ff9ec2"];
+
+  function spawnHeart() {
+    const el = document.createElement("div");
+    el.className = "float-heart";
+    el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    el.style.left = rand(0, 100) + "vw";
+    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+    el.style.fontSize = rand(12, 28) + "px";
+    el.style.animationDuration = rand(7, 14) + "s";
+    el.style.opacity = rand(0.5, 0.95);
+    heartLayer.appendChild(el);
+    setTimeout(() => el.remove(), 15000);
+  }
+  function spawnPetal() {
+    const el = document.createElement("div");
+    el.className = "petal";
+    el.style.left = rand(0, 100) + "vw";
+    el.style.animationDuration = rand(9, 16) + "s";
+    el.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random()*colors.length)]}, #fff)`;
+    petalLayer.appendChild(el);
+    setTimeout(() => el.remove(), 17000);
+  }
+  setInterval(spawnHeart, 650);
+  setInterval(spawnPetal, 1100);
+  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
+  for (let i = 0; i < 4; i++) setTimeout(spawnPetal, i * 600);
+})();
+
+/* =========================================================
+   3. 点击爱心爆炸
+   ========================================================= */
+(function initBurst() {
+  const layer = document.getElementById("burstLayer");
+  const emojis = ["❤", "♥", "✦", "✨", "💖"];
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("button, a, .choice-btn, .candle")) {
+      // 按钮点击也来一点小爆炸
+    }
+    const cx = e.clientX, cy = e.clientY;
+    const n = 10;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement("div");
+      el.className = "burst";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = cx + "px";
+      el.style.top = cy + "px";
+      const angle = (Math.PI * 2 * i) / n + rand(-0.3, 0.3);
+      const dist = rand(50, 110);
+      el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+      el.style.color = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b"][i % 4];
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+  });
+})();
+
+/* =========================================================
+   4. 信封惊喜揭幕
+   ========================================================= */
+(function initEnvelope() {
+  const envelope = document.getElementById("envelope");
+  const openBtn = document.getElementById("openBtn");
+  const heroContent = document.getElementById("heroContent");
+  let opened = false;
+
+  function open() {
+    if (opened) return;
+    opened = true;
+    envelope.classList.add("opened");
+    openBtn.classList.add("hidden");
+    setTimeout(() => {
+      heroContent.classList.add("show");
+      startMusic();          // 用户首次交互后播放音乐
+      triggerBigBurst(window.innerWidth / 2, window.innerHeight / 2);
+    }, 650);
+  }
+  envelope.addEventListener("click", open);
+  openBtn.addEventListener("click", open);
+
+  // 全局大爆炸
+  window.triggerBigBurst = function (cx, cy) {
+    const layer = document.getElementById("burstLayer");
+    const emojis = ["❤", "♥", "✦", "✨", "💖", "🌟"];
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement("div");
+      el.className = "burst";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = cx + "px";
+      el.style.top = cy + "px";
+      el.style.fontSize = rand(18, 34) + "px";
+      const angle = Math.random() * Math.PI * 2;
+      const dist = rand(80, 220);
+      el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+      el.style.color = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b", "#fff"][i % 5];
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+  };
+})();
+
+/* =========================================================
+   5. 导航：滚动隐藏/显示
+   ========================================================= */
+(function initNav() {
+  const nav = document.getElementById("nav");
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (y > 120 && y > lastY) nav.style.top = "-80px";
+    else nav.style.top = "18px";
+    lastY = y;
+  });
+})();
+
+/* =========================================================
+   6. 滚动入场动画
+   ========================================================= */
+(function initReveal() {
+  const els = document.querySelectorAll(".section-head, .wall-grid, .profile, .timeline, .placard-stage, .danmaku-stage, .game-board, .letter, .cake-stage");
+  els.forEach(el => el.classList.add("reveal"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* =========================================================
+   7. 猜拳小游戏
+   ========================================================= */
+(function initGame() {
+  const choices = ["rock", "scissors", "paper"];
+  const emojiMap = { rock: "✊", scissors: "✌️", paper: "✋" };
+  const nameMap = { rock: "石头", scissors: "剪刀", paper: "布" };
+  const handYou = document.getElementById("handYou");
+  const handHim = document.getElementById("handHim");
+  const emojiYou = handYou.querySelector(".hand-emoji");
+  const emojiHim = handHim.querySelector(".hand-emoji");
+  const resultEl = document.getElementById("gameResult");
+  const scoreYouEl = document.getElementById("scoreYou");
+  const scoreHimEl = document.getElementById("scoreHim");
+  const resetBtn = document.getElementById("gameReset");
+  const btns = document.querySelectorAll(".choice-btn");
+
+  let scoreYou = 0, scoreHim = 0;
+  let locked = false;
+
+  // 赢：爱心爆炸 + 浪漫文案
+  const winWords = [
+    "你赢啦！浩翔说：雪靖最厉害 ❤",
+    "恭喜获胜！奖励一个爱心抱抱 ✦",
+    "赢了！今天的幸运属于你 🌟",
+    "浩翔甘拜下风，愿你心想事成 💖"
+  ];
+  const loseWords = [
+    "没关系，浩翔偷偷让着你呢 ♡",
+    "输了也有糖吃，你永远是他的偏爱 ✦",
+    "别灰心，下一把一定赢！浩翔给你加油 ❤",
+    "输给喜欢的人，也不算输呀 🌟"
+  ];
+  const drawWords = ["心有灵犀！再来一把 ✦", "平局！默契满分 ❤"];
+
+  function judge(you, him) {
+    if (you === him) return "draw";
+    if ((you === "rock" && him === "scissors") ||
+        (you === "scissors" && him === "paper") ||
+        (you === "paper" && him === "rock")) return "win";
+    return "lose";
+  }
+
+  function play(you) {
+    if (locked) return;
+    locked = true;
+    resultEl.textContent = "浩翔正在思考出招…";
+
+    // 摇晃动画
+    handYou.classList.remove("shake"); void handYou.offsetWidth; handYou.classList.add("shake");
+    handHim.classList.remove("shake"); void handHim.offsetWidth; handHim.classList.add("shake");
+
+    let count = 0;
+    const roll = setInterval(() => {
+      const r = choices[Math.floor(Math.random() * 3)];
+      emojiYou.textContent = emojiMap.rock;
+      emojiHim.textContent = emojiMap.rock;
+      count++;
+      if (count > 8) {
+        clearInterval(roll);
+        const him = choices[Math.floor(Math.random() * 3)];
+        emojiYou.textContent = emojiMap[you];
+        emojiHim.textContent = emojiMap[him];
+        const res = judge(you, him);
+        finish(res, you, him);
+      }
+    }, 90);
+  }
+
+  function finish(res, you, him) {
+    if (res === "win") {
+      scoreYou++;
+      scoreYouEl.textContent = scoreYou;
+      resultEl.textContent = winWords[Math.floor(Math.random() * winWords.length)];
+      const rect = document.querySelector(".game-arena").getBoundingClientRect();
+      triggerBigBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    } else if (res === "lose") {
+      scoreHim++;
+      scoreHimEl.textContent = scoreHim;
+      resultEl.textContent = loseWords[Math.floor(Math.random() * loseWords.length)];
+      // 输了也有小彩蛋：飘出几个爱心
+      const rect = document.querySelector(".game-arena").getBoundingClientRect();
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const layer = document.getElementById("burstLayer");
+          const el = document.createElement("div");
+          el.className = "burst";
+          el.textContent = ["❤", "♡", "✦"][i % 3];
+          el.style.left = rect.left + rect.width / 2 + "px";
+          el.style.top = rect.top + rect.height / 2 + "px";
+          el.style.color = "#ffd89b";
+          const a = Math.random() * Math.PI * 2;
+          el.style.setProperty("--dx", Math.cos(a) * 80 + "px");
+          el.style.setProperty("--dy", Math.sin(a) * 80 - 30 + "px");
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), 1000);
+        }, i * 80);
+      }
+    } else {
+      resultEl.textContent = drawWords[Math.floor(Math.random() * drawWords.length)];
+    }
+    setTimeout(() => { locked = false; }, 300);
+  }
+
+  btns.forEach(btn => btn.addEventListener("click", () => play(btn.dataset.choice)));
+  resetBtn.addEventListener("click", () => {
+    scoreYou = scoreHim = 0;
+    scoreYouEl.textContent = 0; scoreHimEl.textContent = 0;
+    emojiYou.textContent = "✊"; emojiHim.textContent = "✊";
+    resultEl.textContent = "选择你的出招，开始对战 →";
+  });
+})();
+
+/* =========================================================
+   8. 打字机情书
+   ========================================================= */
+(function initLetter() {
+  const body = document.getElementById("letterBody");
+  const cursor = document.getElementById("letterCursor");
+  // token 列表：{t:文本} 普通；{t:文本, hl:true} 高亮；换行用 "\n"
+  const content = [
+    { t: "雪靖：" }, { t: "\n" },
+    { t: "见字如面。" }, { t: "\n" },
+    { t: "今天是 " }, { t: "12 月 6 日", hl: true }, { t: "，你 " }, { t: "21 岁", hl: true }, { t: " 的生日。" }, { t: "\n" },
+    { t: "想了很久要送你什么，最后决定把一整片浪漫，都装进这个小小的网页里。" }, { t: "\n\n" },
+    { t: "知道你喜欢 " }, { t: "严浩翔", hl: true }, { t: "，那个在舞台上发光的少年。" }, { t: "\n" },
+    { t: "我把他的瞬间收集起来，贴成一面照片墙，就像你房间里那面装满热爱的墙。" }, { t: "\n" },
+    { t: "你看，他举着牌子走过来了——" }, { t: "「王雪靖，生日快乐」", hl: true }, { t: "。" }, { t: "\n" },
+    { t: "这一句，是我替你，也是替他，对你说的。" }, { t: "\n\n" },
+    { t: "21 岁，是很美好的年纪。" }, { t: "\n" },
+    { t: "愿你像他一样，永远有追逐光的勇气，也永远被光温柔以待。" }, { t: "\n" },
+    { t: "愿你考试顺利，天天开心，想吃的都能吃到，想见的人都能见到。" }, { t: "\n" },
+    { t: "愿你的每一个愿望，都有人认真倾听；每一次眼泪，都有人替你擦干。" }, { t: "\n\n" },
+    { t: "新的一岁，要更爱自己一点。" }, { t: "\n" },
+    { t: "你值得世间所有的美好，值得被捧在手心里，值得一场又一场的惊喜。" }, { t: "\n\n" },
+    { t: "雪靖，生日快乐。" }, { t: "\n" },
+    { t: "往后余生，愿你 " }, { t: "所求皆如愿，所行化坦途", hl: true }, { t: "。" }, { t: "\n" },
+    { t: "而我，会一直在你身边，像今天这样，为你举牌，为你欢呼。" }, { t: "❤", hl: true }
+  ];
+
+  let started = false;
+  let li = 0, ci = 0, html = "";
+  function typeNext() {
+    if (li >= content.length) {
+      cursor.style.display = "none";
+      return;
+    }
+    const item = content[li];
+    if (ci === 0 && item.hl) html += '<span class="hl">';
+    if (ci < item.t.length) {
+      const ch = item.t[ci++];
+      html += ch === "\n" ? "<br>" : ch;
+      body.innerHTML = html + (item.hl && ci < item.t.length ? "" : "");
+      // 保持高亮 span 闭合状态正确
+      if (item.hl) {
+        // 重新渲染：简单处理，整段输出
+      }
+      body.innerHTML = renderHtml();
+      setTimeout(typeNext, item.t.length > 0 ? 70 : 0);
+    } else {
+      if (item.hl) html += "</span>";
+      li++; ci = 0;
+      setTimeout(typeNext, item.t === "\n" || item.t === "\n\n" ? 120 : 30);
+    }
+  }
+  // 用一个干净的渲染：基于已完成 tokens + 当前正在打的 token
+  function renderHtml() {
+    let out = "";
+    for (let i = 0; i < li; i++) {
+      const it = content[i];
+      const txt = it.t.replace(/\n/g, "<br>");
+      out += it.hl ? `<span class="hl">${txt}</span>` : txt;
+    }
+    if (li < content.length) {
+      const it = content[li];
+      const typed = it.t.slice(0, ci).replace(/\n/g, "<br>");
+      out += it.hl ? `<span class="hl">${typed}</span>` : typed;
+    }
+    return out;
+  }
+
+  // 滚动到情书区域时开始打字
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting && !started) {
+        started = true;
+        typeNext();
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(document.getElementById("wishes"));
+})();
+
+/* =========================================================
+   9. 蛋糕吹蜡烛
+   ========================================================= */
+(function initCake() {
+  const candles = document.querySelectorAll(".candle");
+  const tip = document.getElementById("cakeTip");
+  const finalEl = document.getElementById("cakeFinal");
+  let lit = candles.length;
+
+  candles.forEach(c => {
+    c.addEventListener("click", () => {
+      if (c.classList.contains("out")) return;
+      c.classList.add("out");
+      lit--;
+      // 小烟雾效果
+      const rect = c.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          const layer = document.getElementById("burstLayer");
+          const el = document.createElement("div");
+          el.className = "burst";
+          el.textContent = "·";
+          el.style.left = rect.left + rect.width / 2 + "px";
+          el.style.top = rect.top + "px";
+          el.style.fontSize = "28px";
+          el.style.color = "rgba(255,255,255,.7)";
+          const a = -Math.PI / 2 + rand(-0.6, 0.6);
+          el.style.setProperty("--dx", Math.cos(a) * 50 + "px");
+          el.style.setProperty("--dy", Math.sin(a) * 60 + "px");
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), 1000);
+        }, i * 60);
+      }
+      if (lit === 0) {
+        tip.style.opacity = "0";
+        setTimeout(() => {
+          finalEl.classList.add("show");
+          triggerBigBurst(window.innerWidth / 2, window.innerHeight / 2);
+          // 全部吹灭后加速飘花瓣
+        }, 500);
+      }
+    });
+  });
+})();
+
+/* =========================================================
+   10. 生日快乐歌（Web Audio 合成，无需外部音频文件）
+   ========================================================= */
+let audioCtx = null, musicTimer = null, isPlaying = false;
+const musicBtn = document.getElementById("musicBtn");
+
+function getCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+// Happy Birthday 旋律 [频率, 时长(拍)]
+const NOTES = {
+  C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+  A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99
+};
+const melody = [
+  ["G4",0.75],["G4",0.25],["A4",1],["G4",1],["C5",1],["B4" in NOTES? "B4":"Bb4",2],
+  ["G4",0.75],["G4",0.25],["A4",1],["G4",1],["D5",1],["C5",2],
+  ["G4",0.75],["G4",0.25],["G5",1],["E5",1],["C5",1],["B4" in NOTES? "B4":"Bb4",1],["A4",2],
+  ["F4",0.75],["F4",0.25],["E5",1],["C5",1],["D5",1],["C5",2]
+];
+// 补上 B4
+NOTES.B4 = 493.88;
+
+function playNote(ctx, freq, start, dur) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(0.22, start + 0.03);
+  gain.gain.linearRampToValueAtTime(0.18, start + dur * 0.6);
+  gain.gain.linearRampToValueAtTime(0, start + dur);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + dur + 0.05);
+}
+
+function scheduleMelody() {
+  const ctx = getCtx();
+  const beat = 0.42; // 每拍秒数
+  let t = ctx.currentTime + 0.1;
+  melody.forEach(([n, b]) => {
+    const freq = NOTES[n] || NOTES.C4;
+    playNote(ctx, freq, t, b * beat * 0.95);
+    t += b * beat;
+  });
+  // 循环：整首结束后间隔 1.2s 再放
+  const total = melody.reduce((s, [, b]) => s + b * beat, 0);
+  musicTimer = setTimeout(() => { if (isPlaying) scheduleMelody(); }, (total + 1.2) * 1000);
+}
+
+function startMusic() {
+  if (isPlaying) return;
+  isPlaying = true;
+  musicBtn.classList.add("playing");
+  musicBtn.querySelector(".music-tip").textContent = "生日快乐歌 播放中";
+  try {
+    const ctx = getCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    scheduleMelody();
+  } catch (e) { console.warn("音乐播放失败", e); }
+}
+function stopMusic() {
+  isPlaying = false;
+  musicBtn.classList.remove("playing");
+  musicBtn.querySelector(".music-tip").textContent = "生日快乐歌";
+  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+}
+
+musicBtn.addEventListener("click", () => {
+  if (isPlaying) stopMusic(); else startMusic();
+});
+// 暴露给揭幕函数调用
+window.startMusic = startMusic;
+
+/* =========================================================
+   10. 照片墙灯箱（点击放大查看高清原图）
+   ========================================================= */
+(function initLightbox() {
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbClose = document.getElementById("lbClose");
+  if (!lb || !lbImg) return;
+  function open(src) {
+    lbImg.src = src;
+    lb.classList.add("show");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function close() {
+    lb.classList.remove("show");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll(".wall-item").forEach(item => {
+    item.addEventListener("click", () => open(item.dataset.full));
+  });
+  lbClose.addEventListener("click", close);
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+})();
+
+/* =========================================================
+   11. 弹幕祝福墙
+   ========================================================= */
+(function initDanmaku() {
+  const stage = document.getElementById("danmakuStage");
+  if (!stage) return;
+  const messages = [
+    "雪靖生日快乐呀～",
+    "21岁也要闪闪发光✨",
+    "浩翔和你都要一直开心",
+    "愿你被世界温柔以待",
+    "新的一岁万事胜意",
+    "生日快乐！天天开心！",
+    "浩翔给你举牌啦📸",
+    "愿所有美好都奔向你",
+    "21岁，未来可期",
+    "雪靖要幸福哦～",
+    "和浩翔一起走花路吧🌸",
+    "岁岁常欢愉，年年皆胜意",
+    "生日快乐，我的女孩",
+    "愿你眼里有光，心中有爱",
+    "新一岁继续闪闪发光吧"
+  ];
+  const colors = ["s1", "s2", "s3", "s4"];
+  function spawn() {
+    const el = document.createElement("div");
+    el.className = "danmaku " + colors[Math.floor(Math.random() * colors.length)];
+    el.textContent = messages[Math.floor(Math.random() * messages.length)];
+    el.style.left = "100%";
+    el.style.top = (Math.random() * (stage.clientHeight - 50)) + "px";
+    const dur = 9 + Math.random() * 7;
+    el.style.animation = "danmakuMove " + dur + "s linear forwards";
+    stage.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+  for (let i = 0; i < 6; i++) setTimeout(spawn, i * 700);
+  setInterval(spawn, 1400);
+})();
