@@ -322,7 +322,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
    6. 滚动入场动画
    ========================================================= */
 (function initReveal() {
-  const els = document.querySelectorAll(".section-head, .wall-grid, .profile, .timeline, .placard-stage, .danmaku-stage, .game-board, .letter, .cake-stage, .secret-stage, .quotes");
+  const els = document.querySelectorAll(".section-head, .wall-grid, .bond-list, .danmaku-stage, .game-board, .letter, .cake-stage, .secret-stage, .quotes");
   els.forEach(el => el.classList.add("reveal"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -403,16 +403,16 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
   // 赢：爱心爆炸 + 浪漫文案
   const winWords = [
-    "你赢啦！浩翔说：雪靖最厉害 ❤",
+    "你赢啦！生日女孩今日无敌 ❤",
     "恭喜获胜！奖励一个爱心抱抱 ✦",
-    "赢了！今天的幸运属于你 🌟",
-    "浩翔甘拜下风，愿你心想事成 💖"
+    "赢了！今天的幸运全是你的 🌟",
+    "小熊甘拜下风，愿你心想事成 💖"
   ];
   const loseWords = [
-    "没关系，浩翔偷偷让着你呢 ♡",
-    "输了也有糖吃，你永远是他的偏爱 ✦",
-    "别灰心，下一把一定赢！浩翔给你加油 ❤",
-    "输给喜欢的人，也不算输呀 🌟"
+    "没关系，今天输赢都不重要 ♡",
+    "输了也有糖吃，你永远被偏爱 ✦",
+    "别灰心，下一把一定赢！我给你加油 ❤",
+    "生日这天，怎么玩都可爱 🌟"
   ];
   const drawWords = ["心有灵犀！再来一把 ✦", "平局！默契满分 ❤"];
 
@@ -427,7 +427,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   function play(you) {
     if (locked) return;
     locked = true;
-    resultEl.textContent = "浩翔正在思考出招…";
+    resultEl.textContent = "对手正在思考出招…";
 
     // 摇晃动画
     handYou.classList.remove("shake"); void handYou.offsetWidth; handYou.classList.add("shake");
@@ -506,13 +506,12 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     { t: "见字如面。" }, { t: "\n" },
     { t: "今天是 " }, { t: "12 月 6 日", hl: true }, { t: "，你 " }, { t: "21 岁", hl: true }, { t: " 的生日。" }, { t: "\n" },
     { t: "想了很久要送你什么，最后决定把一整片浪漫，都装进这个小小的网页里。" }, { t: "\n\n" },
-    { t: "知道你喜欢 " }, { t: "严浩翔", hl: true }, { t: "，那个在舞台上发光的少年。" }, { t: "\n" },
-    { t: "我把他的瞬间收集起来，贴成一面照片墙，就像你房间里那面装满热爱的墙。" }, { t: "\n" },
-    { t: "你看，他举着牌子走过来了——" }, { t: "「王雪靖，生日快乐」", hl: true }, { t: "。" }, { t: "\n" },
-    { t: "这一句，是我替你，也是替他，对你说的。" }, { t: "\n\n" },
+    { t: "知道你心里有一束光，我把它折进照片墙正中央——" }, { t: "\n" },
+    { t: "牌子上写着：" }, { t: "「王雪靖，生日快乐」", hl: true }, { t: "。" }, { t: "\n" },
+    { t: "这一句，是今天最想亲手交给你的话。" }, { t: "\n\n" },
     { t: "21 岁，是很美好的年纪。" }, { t: "\n" },
-    { t: "愿你像他一样，永远有追逐光的勇气，也永远被光温柔以待。" }, { t: "\n" },
-    { t: "愿你考试顺利，天天开心，想吃的都能吃到，想见的人都能见到。" }, { t: "\n" },
+    { t: "愿你有追逐光的勇气，也永远被光温柔以待。" }, { t: "\n" },
+    { t: "愿你天天开心，想吃的都能吃到，想见的人都能见到。" }, { t: "\n" },
     { t: "愿你的每一个愿望，都有人认真倾听；每一次眼泪，都有人替你擦干。" }, { t: "\n\n" },
     { t: "新的一岁，要更爱自己一点。" }, { t: "\n" },
     { t: "你值得世间所有的美好，值得被捧在手心里，值得一场又一场的惊喜。" }, { t: "\n\n" },
@@ -746,19 +745,19 @@ window.startMusic = startMusic;
   const messages = [
     "雪靖生日快乐呀～",
     "21岁也要闪闪发光✨",
-    "浩翔和你都要一直开心",
     "愿你被世界温柔以待",
     "新的一岁万事胜意",
     "生日快乐！天天开心！",
-    "浩翔给你举牌啦📸",
+    "今天专属你的举牌📸",
     "愿所有美好都奔向你",
     "21岁，未来可期",
     "雪靖要幸福哦～",
-    "和浩翔一起走花路吧🌸",
     "岁岁常欢愉，年年皆胜意",
     "生日快乐，我的女孩",
     "愿你眼里有光，心中有爱",
-    "新一岁继续闪闪发光吧"
+    "新一岁继续闪闪发光吧",
+    "你值得一场又一场惊喜",
+    "所求皆如愿 · 所行化坦途"
   ];
   const colors = ["s1", "s2", "s3", "s4"];
   function spawn() {
