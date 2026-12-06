@@ -4,21 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>致 王雪靖 · 21岁生日快乐</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="一份只属于王雪靖的生日惊喜" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" as="image" href="assets/images/hero_bg.webp" type="image/webp" />
 </head>
-<body>
+<body class="locked">
+  <!-- 开场礼物门禁 -->
+  <div class="gift-gate" id="giftGate" aria-modal="true" role="dialog" aria-label="生日礼物">
+    <div class="gift-aura" aria-hidden="true"></div>
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid">
+        <span class="gift-bow"></span>
+      </div>
+      <div class="gift-body">
+        <span class="gift-ribbon-v"></span>
+        <span class="gift-ribbon-h"></span>
+        <span class="gift-heart">❤</span>
+      </div>
+    </div>
+    <p class="gift-kicker">To. 雪靖</p>
+    <h1 class="gift-title">一份藏了很久的生日礼物</h1>
+    <p class="gift-sub">点开它，惊喜才会真正开始</p>
+    <button class="gift-btn" id="giftBtn">拆开礼物 ✦</button>
+    <p class="gift-hint">建议戴上耳机 · 打开声音</p>
+  </div>
+
   <!-- 背景粒子星空 -->
   <canvas id="particleCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
   <!-- 漂浮爱心层 -->
   <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
   <!-- 花瓣飘落层 -->
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <!-- 彩灯串 -->
+  <div class="fairy-lights" id="fairyLights" aria-hidden="true"></div>
 
   <!-- 音乐开关 -->
   <button class="music-btn" id="musicBtn" title="播放/暂停背景音乐" aria-label="背景音乐">
@@ -36,316 +61,422 @@
       <li><a href="#timeline">闪光点</a></li>
       <li><a href="#placard">举牌</a></li>
       <li><a href="#game">小游戏</a></li>
+      <li><a href="#secret">惊喜</a></li>
       <li><a href="#wishes">情书</a></li>
       <li><a href="#cake">蛋糕</a></li>
     </ul>
   </nav>
 
-  <!-- ① 封面开场 -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="envelope" id="envelope">
-      <div class="envelope-flap"></div>
-      <div class="envelope-body">
-        <div class="envelope-heart">❤</div>
-        <p class="envelope-text">有一封信，想在今天交给你</p>
-      </div>
-    </div>
-    <button class="open-btn" id="openBtn">轻触开启惊喜 ✦</button>
-
-    <div class="hero-content" id="heroContent">
-      <p class="hero-sub fade-word">12 · 06 · 2026</p>
-      <h1 class="hero-title">
-        <span class="title-line">王 雪 靖</span>
-        <span class="title-sub">21 岁 生 日 快 乐</span>
-      </h1>
-      <p class="hero-desc fade-word">愿你往后的每一天，都被温柔与爱意环绕</p>
-      <div class="hero-scroll">
-        <span></span>
-        <p>向下滑动 · 查收今日份浪漫</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ② 关于浩翔 · 小档案 -->
-  <section class="about" id="about">
-    <div class="section-head">
-      <span class="section-tag">ABOUT HIM</span>
-      <h2 class="section-title">关 于 你 喜 欢 的 少 年</h2>
-      <p class="section-desc">严浩翔 · 那个在舞台上闪闪发光的人 ✦</p>
-    </div>
-
-    <div class="profile glass">
-      <div class="profile-avatar">
-        <img src="assets/images/wall_01.jpg" alt="严浩翔" />
-        <div class="avatar-ring"></div>
-      </div>
-      <div class="profile-info">
-        <h3 class="profile-name">严 浩 翔 <span class="profile-name-en">Yan Haoxiang</span></h3>
-        <p class="profile-quote">「 我会用舞台，回报每一份喜欢 」</p>
-        <ul class="profile-list">
-          <li><b>生日</b><span>2004.08.16</span></li>
-          <li><b>星座</b><span>狮子座 ♌</span></li>
-          <li><b>出生地</b><span>重庆</span></li>
-          <li><b>所属</b><span>时代少年团 TNT</span></li>
-          <li><b>应援色</b><span>珊瑚红</span></li>
-          <li><b>昵称</b><span>翔哥 · 严王 · 小熊</span></li>
-          <li><b>特长</b><span>RAP · 唱歌 · 跳舞 · 创作</span></li>
-          <li><b>代表作</b><span>《For You》《正轨》《H》</span></li>
-        </ul>
-        <div class="profile-tags">
-          <span>#舞台王者</span><span>#原创音乐人</span><span>#低音炮</span>
-          <span>#少年感</span><span>#氛围感天花板</span><span>#努力天才</span>
+  <main id="mainContent">
+    <!-- ① 封面开场 -->
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-seal">封</div>
+          <div class="envelope-heart">❤</div>
+          <p class="envelope-text">有一封信，想在今天交给你</p>
         </div>
       </div>
-    </div>
-  </section>
+      <button class="open-btn" id="openBtn">轻触开启惊喜 ✦</button>
 
-  <!-- ③ 照片墙 -->
-  <section class="photo-wall" id="photos">
-    <div class="section-head">
-      <span class="section-tag">PHOTO WALL</span>
-      <h2 class="section-title">他 的 瞬 间</h2>
-      <p class="section-desc">把喜欢的人，装进一整面星光里 · 点击图片可放大 ✦</p>
-    </div>
-
-    <div class="wall-grid" id="wallGrid">
-      <figure class="wall-item tilt" style="--r:-6deg" data-full="assets/images/wall_01.jpg">
-        <img src="assets/images/wall_01.jpg" alt="白发户外的严浩翔" loading="lazy" />
-        <figcaption>白发少年的温柔凝视</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:4deg" data-full="assets/images/wall_02.jpg">
-        <img src="assets/images/wall_02.jpg" alt="毛线帽自拍的严浩翔" loading="lazy" />
-        <figcaption>毛线帽下的少年感</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:-3deg" data-full="assets/images/wall_03.jpg">
-        <img src="assets/images/wall_03.jpg" alt="游乐园夜景的严浩翔" loading="lazy" />
-        <figcaption>夜色游乐场里的你</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:5deg" data-full="assets/images/wall_04.jpg">
-        <img src="assets/images/wall_04.jpg" alt="银灰卷发的严浩翔" loading="lazy" />
-        <figcaption>聚光灯下的贵公子</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:-5deg" data-full="assets/images/wall_05.jpg">
-        <img src="assets/images/wall_05.jpg" alt="白发亮片舞台的严浩翔" loading="lazy" />
-        <figcaption>亮片与心跳同频</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:3deg" data-full="assets/images/wall_06.jpg">
-        <img src="assets/images/wall_06.jpg" alt="国风刀马旦的严浩翔" loading="lazy" />
-        <figcaption>刀马旦 · 惊鸿一瞥</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:-4deg" data-full="assets/images/wall_07.jpg">
-        <img src="assets/images/wall_07.jpg" alt="蓝发造型的严浩翔" loading="lazy" />
-        <figcaption>蓝发少年的锋芒</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:6deg" data-full="assets/images/wall_08.jpg">
-        <img src="assets/images/wall_08.jpg" alt="牛仔帽写真的严浩翔" loading="lazy" />
-        <figcaption>牛仔帽下的笑意</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:-3deg" data-full="assets/images/wall_09.jpg">
-        <img src="assets/images/wall_09.jpg" alt="黑皮衣舞台的严浩翔" loading="lazy" />
-        <figcaption>舞台王者时刻</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:4deg" data-full="assets/images/wall_10.jpg">
-        <img src="assets/images/wall_10.jpg" alt="蓝紫衬衫舞台的严浩翔" loading="lazy" />
-        <figcaption>氛围感的神</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:-5deg" data-full="assets/images/wall_11.jpg">
-        <img src="assets/images/wall_11.jpg" alt="白外套舞台的严浩翔" loading="lazy" />
-        <figcaption>白衣少年 · 镜头捕手</figcaption>
-      </figure>
-      <figure class="wall-item tilt" style="--r:3deg" data-full="assets/images/wall_12.jpg">
-        <img src="assets/images/wall_12.jpg" alt="舞台侧脸的严浩翔" loading="lazy" />
-        <figcaption>侧脸也在发光</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ④ 闪光点 · 时间线 -->
-  <section class="timeline-section" id="timeline">
-    <div class="section-head light">
-      <span class="section-tag">SHINING MOMENTS</span>
-      <h2 class="section-title">他 的 闪 光 时 刻</h2>
-      <p class="section-desc">一路走来，每一步都在变得更耀眼 ✦</p>
-    </div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass">
-          <span class="tl-year">2015</span>
-          <p>进入 TF 家族成为练习生，少年与舞台的故事，从此开篇。</p>
+      <div class="hero-content" id="heroContent">
+        <p class="hero-sub fade-word">12 · 06 · 2026</p>
+        <h1 class="hero-title">
+          <span class="title-line">王 雪 靖</span>
+          <span class="title-sub">21 岁 生 日 快 乐</span>
+        </h1>
+        <p class="hero-desc fade-word">愿你往后的每一天，都被温柔与爱意环绕</p>
+        <div class="hero-scroll">
+          <span></span>
+          <p>向下滑动 · 查收今日份浪漫</p>
         </div>
       </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass">
-          <span class="tl-year">2019</span>
-          <p>11 月 23 日，随时代少年团正式出道，七人七色，他是其中最锋利的光。</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass">
-          <span class="tl-year">2020</span>
-          <p>发布首支个人原创单曲《For You》，16 岁的少年，把心事唱成了歌。</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass">
-          <span class="tl-year">2021</span>
-          <p>《正轨 Right Track》上线，他说要走自己的路，不被定义，不被左右。</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass">
-          <span class="tl-year">2023 · 2024</span>
-          <p>个人单曲《H》《No Complaints》接连发布，作词作曲一手包办，原创音乐人步履不停。</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass highlight">
-          <span class="tl-year">未 来</span>
-          <p>舞台永不落幕，热爱永远滚烫。而雪靖的喜欢，会一直陪着他发光。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ⑤ 举牌照 -->
-  <section class="placard-section" id="placard">
-    <div class="section-head light">
-      <span class="section-tag">FOR YOU</span>
-      <h2 class="section-title">他 举 着 牌 子 走 向 你</h2>
-      <p class="section-desc">这一句，是今天最重要的话 ✦</p>
-    </div>
+    <!-- ② 关于浩翔 · 小档案 -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-tag">ABOUT HIM</span>
+        <h2 class="section-title">关 于 你 喜 欢 的 少 年</h2>
+        <p class="section-desc">严浩翔 · 那个在舞台上闪闪发光的人 ✦</p>
+      </div>
 
-    <div class="placard-stage">
-      <div class="spotlight"></div>
-      <div class="placard-frame">
-        <img src="assets/images/placard_real.jpg" alt="严浩翔举牌照" />
-        <!-- CSS 合成的举牌：定位在人物胸前，模拟手持 -->
-        <div class="placard-board">
-          <div class="board-tape"></div>
-          <div class="board-text">
-            <span>王</span><span>雪</span><span>靖</span><span class="b-gap"></span>
-            <span>生</span><span>日</span><span>快</span><span>乐</span>
+      <div class="profile glass">
+        <div class="profile-avatar">
+          <picture>
+            <source srcset="assets/images/wall_01.webp" type="image/webp" />
+            <img src="assets/images/wall_01.jpg" alt="严浩翔" width="700" height="1050" decoding="async" />
+          </picture>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="profile-info">
+          <h3 class="profile-name">严 浩 翔 <span class="profile-name-en">Yan Haoxiang</span></h3>
+          <p class="profile-quote">「 我会用舞台，回报每一份喜欢 」</p>
+          <ul class="profile-list">
+            <li><b>生日</b><span>2004.08.16</span></li>
+            <li><b>星座</b><span>狮子座 ♌</span></li>
+            <li><b>出生地</b><span>重庆</span></li>
+            <li><b>所属</b><span>时代少年团 TNT</span></li>
+            <li><b>应援色</b><span>珊瑚红</span></li>
+            <li><b>昵称</b><span>翔哥 · 严王 · 小熊</span></li>
+            <li><b>特长</b><span>RAP · 唱歌 · 跳舞 · 创作</span></li>
+            <li><b>代表作</b><span>《For You》《正轨》《H》</span></li>
+          </ul>
+          <div class="profile-tags">
+            <span>#舞台王者</span><span>#原创音乐人</span><span>#低音炮</span>
+            <span>#少年感</span><span>#氛围感天花板</span><span>#努力天才</span>
           </div>
-          <div class="board-sub">Happy 21st Birthday</div>
-        </div>
-        <div class="placard-glow"></div>
-      </div>
-      <p class="placard-script">—— 你的 21 岁，也有人在为你举牌应援 ——</p>
-    </div>
-  </section>
-
-  <!-- ⑥ 猜拳小游戏 -->
-  <section class="game" id="game">
-    <div class="section-head">
-      <span class="section-tag">LITTLE GAME</span>
-      <h2 class="section-title">和 他 猜 个 拳 吧</h2>
-      <p class="section-desc">赢了有爱心爆炸，输了也有小惊喜 ✦</p>
-    </div>
-
-    <div class="game-board glass">
-      <div class="game-score">
-        <div class="score-item"><span>你</span><b id="scoreYou">0</b></div>
-        <div class="score-vs">VS</div>
-        <div class="score-item"><span>浩翔</span><b id="scoreHim">0</b></div>
-      </div>
-
-      <div class="game-arena">
-        <div class="hand you" id="handYou">
-          <span class="hand-emoji">✊</span>
-          <p>你</p>
-        </div>
-        <div class="hand him" id="handHim">
-          <span class="hand-emoji">✊</span>
-          <p>浩翔</p>
         </div>
       </div>
+    </section>
 
-      <div class="game-result" id="gameResult">选择你的出招，开始对战 →</div>
-
-      <div class="game-choices">
-        <button class="choice-btn" data-choice="rock" title="石头">✊<i>石头</i></button>
-        <button class="choice-btn" data-choice="scissors" title="剪刀">✌️<i>剪刀</i></button>
-        <button class="choice-btn" data-choice="paper" title="布">✋<i>布</i></button>
+    <!-- ③ 照片墙 -->
+    <section class="photo-wall" id="photos">
+      <div class="section-head">
+        <span class="section-tag">PHOTO WALL</span>
+        <h2 class="section-title">他 的 瞬 间</h2>
+        <p class="section-desc">把喜欢的人，装进一整面星光里 · 点击图片可放大 ✦</p>
       </div>
 
-      <button class="game-reset" id="gameReset">重新开始</button>
-    </div>
-  </section>
-
-  <!-- ⑦ 弹幕祝福墙 -->
-  <section class="danmaku-section" id="danmaku">
-    <div class="section-head light">
-      <span class="section-tag">BLESSINGS</span>
-      <h2 class="section-title">满 屏 都 是 对 你 的 祝 福</h2>
-      <p class="section-desc">让爱意，像弹幕一样把你包围 ✦</p>
-    </div>
-    <div class="danmaku-stage" id="danmakuStage">
-      <!-- 弹幕由 JS 动态生成 -->
-    </div>
-  </section>
-
-  <!-- ⑧ 祝福语 -->
-  <section class="wishes" id="wishes">
-    <div class="section-head light">
-      <span class="section-tag">LETTER</span>
-      <h2 class="section-title">写 给 你 的 情 书</h2>
-      <p class="section-desc">每一个字，都想轻轻念给你听 ✦</p>
-    </div>
-
-    <div class="letter glass">
-      <div class="letter-head">
-        <span class="letter-to">To 我最珍贵的朋友 雪靖：</span>
-        <span class="letter-date">2026 · 12 · 06</span>
+      <div class="wall-grid" id="wallGrid">
+        <figure class="wall-item tilt" style="--r:-6deg" data-full="assets/images/wall_01.webp" data-full-fallback="assets/images/wall_01.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_01.webp" type="image/webp" />
+              <img src="assets/images/wall_01.jpg" alt="白发户外的严浩翔" width="700" height="1050" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>白发少年的温柔凝视</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:4deg" data-full="assets/images/wall_02.webp" data-full-fallback="assets/images/wall_02.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_02.webp" type="image/webp" />
+              <img src="assets/images/wall_02.jpg" alt="毛线帽自拍的严浩翔" width="700" height="934" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>毛线帽下的少年感</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:-3deg" data-full="assets/images/wall_03.webp" data-full-fallback="assets/images/wall_03.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_03.webp" type="image/webp" />
+              <img src="assets/images/wall_03.jpg" alt="游乐园夜景的严浩翔" width="700" height="525" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>夜色游乐场里的你</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:5deg" data-full="assets/images/wall_04.webp" data-full-fallback="assets/images/wall_04.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_04.webp" type="image/webp" />
+              <img src="assets/images/wall_04.jpg" alt="银灰卷发的严浩翔" width="690" height="1012" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>聚光灯下的贵公子</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:-5deg" data-full="assets/images/wall_05.webp" data-full-fallback="assets/images/wall_05.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_05.webp" type="image/webp" />
+              <img src="assets/images/wall_05.jpg" alt="白发亮片舞台的严浩翔" width="691" height="519" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>亮片与心跳同频</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:3deg" data-full="assets/images/wall_06.webp" data-full-fallback="assets/images/wall_06.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_06.webp" type="image/webp" />
+              <img src="assets/images/wall_06.jpg" alt="国风刀马旦的严浩翔" width="667" height="1000" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>刀马旦 · 惊鸿一瞥</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:-4deg" data-full="assets/images/wall_07.webp" data-full-fallback="assets/images/wall_07.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_07.webp" type="image/webp" />
+              <img src="assets/images/wall_07.jpg" alt="蓝发造型的严浩翔" width="685" height="1000" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>蓝发少年的锋芒</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:6deg" data-full="assets/images/wall_08.webp" data-full-fallback="assets/images/wall_08.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_08.webp" type="image/webp" />
+              <img src="assets/images/wall_08.jpg" alt="牛仔帽写真的严浩翔" width="690" height="1227" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>牛仔帽下的笑意</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:-3deg" data-full="assets/images/wall_09.webp" data-full-fallback="assets/images/wall_09.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_09.webp" type="image/webp" />
+              <img src="assets/images/wall_09.jpg" alt="黑皮衣舞台的严浩翔" width="700" height="1050" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>舞台王者时刻</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:4deg" data-full="assets/images/wall_10.webp" data-full-fallback="assets/images/wall_10.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_10.webp" type="image/webp" />
+              <img src="assets/images/wall_10.jpg" alt="蓝紫衬衫舞台的严浩翔" width="700" height="1008" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>氛围感的神</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:-5deg" data-full="assets/images/wall_11.webp" data-full-fallback="assets/images/wall_11.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_11.webp" type="image/webp" />
+              <img src="assets/images/wall_11.jpg" alt="白外套舞台的严浩翔" width="700" height="1181" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>白衣少年 · 镜头捕手</figcaption>
+        </figure>
+        <figure class="wall-item tilt" style="--r:3deg" data-full="assets/images/wall_12.webp" data-full-fallback="assets/images/wall_12.jpg">
+          <div class="img-shell">
+            <picture>
+              <source srcset="assets/images/wall_12.webp" type="image/webp" />
+              <img src="assets/images/wall_12.jpg" alt="舞台侧脸的严浩翔" width="700" height="1050" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption>侧脸也在发光</figcaption>
+        </figure>
       </div>
-      <div class="letter-body" id="letterBody"></div>
-      <div class="letter-cursor" id="letterCursor">|</div>
-      <div class="letter-foot">
-        <span>—— 永远爱你的朋友</span>
-        <span class="letter-name">林~夕</span>
-        <span class="letter-sign">❤</span>
+    </section>
+
+    <!-- 浪漫短句轮播 -->
+    <section class="quotes" id="quotes" aria-label="浪漫短句">
+      <div class="quote-track" id="quoteTrack">
+        <p class="quote-item active">「 你值得一场又一场的惊喜 」</p>
+        <p class="quote-item">「 21 岁的你，正在被温柔认真地爱着 」</p>
+        <p class="quote-item">「 喜欢他的你，也闪闪发光 」</p>
+        <p class="quote-item">「 今天，世界为你停一小会儿 」</p>
+        <p class="quote-item">「 愿你所爱皆自由，所愿皆欢喜 」</p>
       </div>
-    </div>
-  </section>
+      <div class="quote-dots" id="quoteDots" aria-hidden="true"></div>
+    </section>
 
-  <!-- ⑨ 生日蛋糕结尾 -->
-  <section class="cake-section" id="cake">
-    <div class="section-head light">
-      <span class="section-tag">HAPPY BIRTHDAY</span>
-      <h2 class="section-title">许 个 愿 吧</h2>
-      <p class="section-desc">点击蜡烛吹灭它，愿望会悄悄成真 ✦</p>
-    </div>
+    <!-- ④ 闪光点 · 时间线 -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-head light">
+        <span class="section-tag">SHINING MOMENTS</span>
+        <h2 class="section-title">他 的 闪 光 时 刻</h2>
+        <p class="section-desc">一路走来，每一步都在变得更耀眼 ✦</p>
+      </div>
 
-    <div class="cake-stage">
-      <div class="cake">
-        <div class="candle-row">
-          <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
-          <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
-          <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass">
+            <span class="tl-year">2015</span>
+            <p>进入 TF 家族成为练习生，少年与舞台的故事，从此开篇。</p>
+          </div>
         </div>
-        <div class="cake-layer top"></div>
-        <div class="cake-layer cream"></div>
-        <div class="cake-layer middle"></div>
-        <div class="cake-layer cream"></div>
-        <div class="cake-layer bottom"></div>
-        <div class="cake-plate"></div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass">
+            <span class="tl-year">2019</span>
+            <p>11 月 23 日，随时代少年团正式出道，七人七色，他是其中最锋利的光。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass">
+            <span class="tl-year">2020</span>
+            <p>发布首支个人原创单曲《For You》，16 岁的少年，把心事唱成了歌。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass">
+            <span class="tl-year">2021</span>
+            <p>《正轨 Right Track》上线，他说要走自己的路，不被定义，不被左右。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass">
+            <span class="tl-year">2023 · 2024</span>
+            <p>个人单曲《H》《No Complaints》接连发布，作词作曲一手包办，原创音乐人步履不停。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass highlight">
+            <span class="tl-year">未 来</span>
+            <p>舞台永不落幕，热爱永远滚烫。而雪靖的喜欢，会一直陪着他发光。</p>
+          </div>
+        </div>
       </div>
-      <p class="cake-tip" id="cakeTip">轻触火苗，吹灭蜡烛 ✨</p>
-      <div class="cake-final" id="cakeFinal">
-        <h3>雪靖，21岁生日快乐！</h3>
-        <p>愿新的一岁，所求皆如愿，所行化坦途。</p>
-        <p>严浩翔会一直闪闪发光，你也是。❤</p>
-        <button class="replay-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到开头，再看一次 ↑</button>
+    </section>
+
+    <!-- ⑤ 举牌照 -->
+    <section class="placard-section" id="placard">
+      <div class="section-head light">
+        <span class="section-tag">FOR YOU</span>
+        <h2 class="section-title">他 举 着 牌 子 走 向 你</h2>
+        <p class="section-desc">这一句，是今天最重要的话 ✦</p>
       </div>
-    </div>
-  </section>
+
+      <div class="placard-stage">
+        <div class="spotlight"></div>
+        <div class="placard-frame">
+          <picture>
+            <source srcset="assets/images/placard_real.webp" type="image/webp" />
+            <img src="assets/images/placard_real.jpg" alt="严浩翔举牌照" width="700" height="934" loading="lazy" decoding="async" />
+          </picture>
+          <div class="placard-board">
+            <div class="board-tape"></div>
+            <div class="board-text">
+              <span>王</span><span>雪</span><span>靖</span><span class="b-gap"></span>
+              <span>生</span><span>日</span><span>快</span><span>乐</span>
+            </div>
+            <div class="board-sub">Happy 21st Birthday</div>
+          </div>
+          <div class="placard-glow"></div>
+        </div>
+        <p class="placard-script">—— 你的 21 岁，也有人在为你举牌应援 ——</p>
+      </div>
+    </section>
+
+    <!-- ⑥ 猜拳小游戏 -->
+    <section class="game" id="game">
+      <div class="section-head">
+        <span class="section-tag">LITTLE GAME</span>
+        <h2 class="section-title">和 他 猜 个 拳 吧</h2>
+        <p class="section-desc">赢了有爱心爆炸，输了也有小惊喜 ✦</p>
+      </div>
+
+      <div class="game-board glass">
+        <div class="game-score">
+          <div class="score-item"><span>你</span><b id="scoreYou">0</b></div>
+          <div class="score-vs">VS</div>
+          <div class="score-item"><span>浩翔</span><b id="scoreHim">0</b></div>
+        </div>
+
+        <div class="game-arena">
+          <div class="hand you" id="handYou">
+            <span class="hand-emoji">✊</span>
+            <p>你</p>
+          </div>
+          <div class="hand him" id="handHim">
+            <span class="hand-emoji">✊</span>
+            <p>浩翔</p>
+          </div>
+        </div>
+
+        <div class="game-result" id="gameResult">选择你的出招，开始对战 →</div>
+
+        <div class="game-choices">
+          <button class="choice-btn" data-choice="rock" title="石头">✊<i>石头</i></button>
+          <button class="choice-btn" data-choice="scissors" title="剪刀">✌️<i>剪刀</i></button>
+          <button class="choice-btn" data-choice="paper" title="布">✋<i>布</i></button>
+        </div>
+
+        <button class="game-reset" id="gameReset">重新开始</button>
+      </div>
+    </section>
+
+    <!-- 隐藏惊喜盒 -->
+    <section class="secret" id="secret">
+      <div class="section-head light">
+        <span class="section-tag">SECRET BOX</span>
+        <h2 class="section-title">还 有 一 个 小 惊 喜</h2>
+        <p class="section-desc">点开盒子，看看我偷偷藏了什么 ✦</p>
+      </div>
+      <div class="secret-stage">
+        <button class="treasure" id="treasureBtn" type="button" aria-expanded="false">
+          <span class="treasure-lid"></span>
+          <span class="treasure-body">
+            <span class="treasure-lock">✦</span>
+          </span>
+          <span class="treasure-label">点击开启</span>
+        </button>
+        <div class="secret-reveal glass" id="secretReveal" hidden>
+          <p class="secret-eyebrow">只想告诉你</p>
+          <h3>雪靖，你被认真地偏爱着</h3>
+          <p>不是随便写写的祝福，是我希望你在 21 岁这一天，真的觉得自己被看见、被记得、被珍惜。</p>
+          <p>愿你以后每一次想要勇气的时候，都能想起：有人在为你举牌。</p>
+          <p class="secret-sign">—— 林~夕 · 永远站在你这边</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ 弹幕祝福墙 -->
+    <section class="danmaku-section" id="danmaku">
+      <div class="section-head light">
+        <span class="section-tag">BLESSINGS</span>
+        <h2 class="section-title">满 屏 都 是 对 你 的 祝 福</h2>
+        <p class="section-desc">让爱意，像弹幕一样把你包围 ✦</p>
+      </div>
+      <div class="danmaku-stage" id="danmakuStage"></div>
+    </section>
+
+    <!-- ⑧ 祝福语 -->
+    <section class="wishes" id="wishes">
+      <div class="section-head light">
+        <span class="section-tag">LETTER</span>
+        <h2 class="section-title">写 给 你 的 情 书</h2>
+        <p class="section-desc">每一个字，都想轻轻念给你听 ✦</p>
+      </div>
+
+      <div class="letter glass">
+        <div class="letter-wax" aria-hidden="true">❤</div>
+        <div class="letter-head">
+          <span class="letter-to">To 我最珍贵的朋友 雪靖：</span>
+          <span class="letter-date">2026 · 12 · 06</span>
+        </div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-cursor" id="letterCursor">|</div>
+        <div class="letter-foot">
+          <span>—— 永远爱你的朋友</span>
+          <span class="letter-name">林~夕</span>
+          <span class="letter-sign">❤</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑨ 生日蛋糕结尾 -->
+    <section class="cake-section" id="cake">
+      <div class="section-head light">
+        <span class="section-tag">HAPPY BIRTHDAY</span>
+        <h2 class="section-title">许 个 愿 吧</h2>
+        <p class="section-desc">点击蜡烛吹灭它，愿望会悄悄成真 ✦</p>
+      </div>
+
+      <div class="cake-stage">
+        <div class="cake">
+          <div class="candle-row">
+            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+            <div class="candle" data-lit="true"><span class="flame"></span><i></i></div>
+          </div>
+          <div class="cake-layer top"></div>
+          <div class="cake-layer cream"></div>
+          <div class="cake-layer middle"></div>
+          <div class="cake-layer cream"></div>
+          <div class="cake-layer bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="cake-tip" id="cakeTip">轻触火苗，吹灭蜡烛 ✨</p>
+        <div class="cake-final" id="cakeFinal">
+          <div class="final-heart" aria-hidden="true">❤</div>
+          <h3>雪靖，21岁生日快乐！</h3>
+          <p>愿新的一岁，所求皆如愿，所行化坦途。</p>
+          <p>严浩翔会一直闪闪发光，你也是。❤</p>
+          <button class="replay-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到开头，再看一次 ↑</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <p>Made with ❤ for 王雪靖 · 2026.12.06</p>
@@ -360,6 +491,7 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
+  <script src="js/placeholders.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

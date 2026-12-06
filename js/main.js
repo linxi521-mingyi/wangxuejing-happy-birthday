@@ -4,6 +4,136 @@
 
 /* ---------- 工具：随机数 ---------- */
 const rand = (a, b) => a + Math.random() * (b - a);
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =========================================================
+   0. 图片渐进加载（模糊占位 → 清晰）
+   ========================================================= */
+(function initImageReveal() {
+  const placeholders = window.IMG_PLACEHOLDERS || {};
+  document.querySelectorAll(".img-shell").forEach((shell) => {
+    const img = shell.querySelector("img");
+    if (!img) return;
+    const key = (img.getAttribute("src") || "").split("/").pop();
+    if (placeholders[key]) {
+      shell.style.backgroundImage = `url(${placeholders[key]})`;
+      shell.style.backgroundSize = "cover";
+      shell.style.backgroundPosition = "center";
+    }
+    const done = () => shell.classList.add("loaded");
+    if (img.complete && img.naturalWidth) done();
+    else img.addEventListener("load", done, { once: true });
+  });
+})();
+
+/* =========================================================
+   0.1 开场礼物门禁 + 彩灯
+   ========================================================= */
+(function initGiftGate() {
+  const gate = document.getElementById("giftGate");
+  const btn = document.getElementById("giftBtn");
+  const box = document.getElementById("giftBox");
+  const lights = document.getElementById("fairyLights");
+  if (!gate || !btn) return;
+
+  // 彩灯串
+  if (lights) {
+    const colors = ["#ff7eb3", "#ffd89b", "#b39bff", "#ff9ec2", "#fff"];
+    for (let i = 0; i < 18; i++) {
+      const bulb = document.createElement("span");
+      bulb.style.setProperty("--c", colors[i % colors.length]);
+      bulb.style.setProperty("--d", (i * 0.12) + "s");
+      lights.appendChild(bulb);
+    }
+  }
+
+  function openGift() {
+    box && box.classList.add("opening");
+    if (typeof window.launchConfetti === "function") {
+      window.launchConfetti(160);
+    }
+    setTimeout(() => {
+      gate.classList.add("done");
+      document.body.classList.remove("locked");
+      lights && lights.classList.add("on");
+      if (typeof window.startMusic === "function") window.startMusic();
+      if (typeof window.triggerBigBurst === "function") {
+        window.triggerBigBurst(window.innerWidth / 2, window.innerHeight * 0.42);
+      }
+    }, 720);
+  }
+
+  btn.addEventListener("click", openGift);
+  box && box.addEventListener("click", openGift);
+})();
+
+/* =========================================================
+   0.2 彩纸 / 烟花
+   ========================================================= */
+(function initConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let W, H, pieces = [], raf = null;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const colors = ["#ff7eb3", "#ff5a8a", "#b39bff", "#ffd89b", "#fff", "#ff9ec2"];
+
+  function spawn(n, mode) {
+    if (reducedMotion) return;
+    for (let i = 0; i < n; i++) {
+      const angle = mode === "fireworks"
+        ? rand(-Math.PI, 0)
+        : rand(-Math.PI * 0.85, -Math.PI * 0.15);
+      const speed = mode === "fireworks" ? rand(6, 14) : rand(3, 9);
+      pieces.push({
+        x: mode === "fireworks" ? W / 2 + rand(-40, 40) : rand(0, W),
+        y: mode === "fireworks" ? H * 0.62 : -10,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        g: rand(0.08, 0.18),
+        w: rand(4, 9),
+        h: rand(7, 14),
+        rot: rand(0, Math.PI * 2),
+        vr: rand(-0.25, 0.25),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: rand(70, 120)
+      });
+    }
+    if (!raf) loop();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    pieces = pieces.filter((p) => {
+      p.vy += p.g;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life--;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, p.life / 40);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+      return p.life > 0 && p.y < H + 40;
+    });
+    if (pieces.length) raf = requestAnimationFrame(loop);
+    else { raf = null; ctx.clearRect(0, 0, W, H); }
+  }
+
+  window.launchConfetti = (n = 120) => spawn(n, "rain");
+  window.launchFireworks = (n = 180) => spawn(n, "fireworks");
+})();
 
 /* =========================================================
    1. 星空粒子背景
@@ -80,10 +210,11 @@ const rand = (a, b) => a + Math.random() * (b - a);
     petalLayer.appendChild(el);
     setTimeout(() => el.remove(), 17000);
   }
-  setInterval(spawnHeart, 650);
-  setInterval(spawnPetal, 1100);
-  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
-  for (let i = 0; i < 4; i++) setTimeout(spawnPetal, i * 600);
+  if (reducedMotion) return;
+  setInterval(spawnHeart, 900);
+  setInterval(spawnPetal, 1400);
+  for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 400);
+  for (let i = 0; i < 3; i++) setTimeout(spawnPetal, i * 600);
 })();
 
 /* =========================================================
@@ -131,8 +262,9 @@ const rand = (a, b) => a + Math.random() * (b - a);
     openBtn.classList.add("hidden");
     setTimeout(() => {
       heroContent.classList.add("show");
-      startMusic();          // 用户首次交互后播放音乐
+      startMusic();
       triggerBigBurst(window.innerWidth / 2, window.innerHeight / 2);
+      if (typeof window.launchConfetti === "function") window.launchConfetti(140);
     }, 650);
   }
   envelope.addEventListener("click", open);
@@ -178,7 +310,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
    6. 滚动入场动画
    ========================================================= */
 (function initReveal() {
-  const els = document.querySelectorAll(".section-head, .wall-grid, .profile, .timeline, .placard-stage, .danmaku-stage, .game-board, .letter, .cake-stage");
+  const els = document.querySelectorAll(".section-head, .wall-grid, .profile, .timeline, .placard-stage, .danmaku-stage, .game-board, .letter, .cake-stage, .secret-stage, .quotes");
   els.forEach(el => el.classList.add("reveal"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -187,8 +319,54 @@ const rand = (a, b) => a + Math.random() * (b - a);
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
   els.forEach(el => io.observe(el));
+})();
+
+/* =========================================================
+   6.1 浪漫短句轮播
+   ========================================================= */
+(function initQuotes() {
+  const items = Array.from(document.querySelectorAll(".quote-item"));
+  const dotsWrap = document.getElementById("quoteDots");
+  if (items.length < 2) return;
+  items.forEach((_, i) => {
+    const d = document.createElement("i");
+    if (i === 0) d.classList.add("on");
+    dotsWrap && dotsWrap.appendChild(d);
+  });
+  const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+  let idx = 0;
+  setInterval(() => {
+    items[idx].classList.remove("active");
+    if (dots[idx]) dots[idx].classList.remove("on");
+    idx = (idx + 1) % items.length;
+    items[idx].classList.add("active");
+    if (dots[idx]) dots[idx].classList.add("on");
+  }, 3200);
+})();
+
+/* =========================================================
+   6.2 隐藏惊喜盒
+   ========================================================= */
+(function initTreasure() {
+  const btn = document.getElementById("treasureBtn");
+  const reveal = document.getElementById("secretReveal");
+  if (!btn || !reveal) return;
+  let opened = false;
+  btn.addEventListener("click", () => {
+    if (opened) return;
+    opened = true;
+    btn.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    btn.querySelector(".treasure-label").textContent = "已开启";
+    reveal.hidden = false;
+    if (typeof window.launchConfetti === "function") window.launchConfetti(100);
+    const rect = btn.getBoundingClientRect();
+    if (typeof window.triggerBigBurst === "function") {
+      window.triggerBigBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+  });
 })();
 
 /* =========================================================
@@ -423,7 +601,10 @@ const rand = (a, b) => a + Math.random() * (b - a);
         setTimeout(() => {
           finalEl.classList.add("show");
           triggerBigBurst(window.innerWidth / 2, window.innerHeight / 2);
-          // 全部吹灭后加速飘花瓣
+          if (typeof window.launchFireworks === "function") window.launchFireworks(220);
+          if (typeof window.launchConfetti === "function") {
+            setTimeout(() => window.launchConfetti(120), 350);
+          }
         }, 500);
       }
     });
@@ -529,7 +710,15 @@ window.startMusic = startMusic;
     document.body.style.overflow = "";
   }
   document.querySelectorAll(".wall-item").forEach(item => {
-    item.addEventListener("click", () => open(item.dataset.full));
+    item.addEventListener("click", () => {
+      const prefer = item.dataset.full;
+      const fallback = item.dataset.fullFallback || prefer;
+      // 优先 webp，失败回退 jpg
+      const test = new Image();
+      test.onload = () => open(prefer);
+      test.onerror = () => open(fallback);
+      test.src = prefer;
+    });
   });
   lbClose.addEventListener("click", close);
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
